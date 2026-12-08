@@ -685,7 +685,40 @@ async def provision_tenant(payload: dict) -> dict:
         if released:
             await _rollback_canonical_row(
                 tenant["id"], purchased_number, subaccount_sid, purchased_sid)
+            await _rollback_subaccount(tenant["id"], subaccount_sid)
         raise
+
+
+async def _rollback_subaccount(tenant_id: str, subaccount_sid: str) -> None:
+    """Close the sub-account THIS attempt created, once its number is gone.
+
+    The Step 3 handler already does this for failures inside Step 3; failures
+    in Steps 4-13 released the number and left the sub-account open, so every
+    failed signup (and its retry, which makes a fresh one) left an empty
+    sub-account behind -- four of them from the Pinecone outage of Nov/Dec 2026.
+
+    Only after a CONFIRMED number release: closing is irreversible, and closing
+    an account that still holds a number would strand it. The sub-account was
+    created by provision_tenant's Step 3 in this same call, so nothing else can
+    be using it.
+
+    Step 12 may already have written the sid to the tenant row (a Step 13
+    failure). That pointer is cleared, fenced on the sid we are closing, so the
+    row never references a dead account. Never raises.
+    """
+    closed = await telephony.close_subaccount(subaccount_sid)
+    if not closed:
+        logger.error("ORPHANED Twilio sub-account %s after rollback — close it by "
+                     "hand", subaccount_sid)
+        return
+    try:
+        row = await db.get_tenant_by_id(tenant_id)
+        if row and row.get("twilio_subaccount_sid") == subaccount_sid:
+            await db.update_tenant(tenant_id, {"twilio_subaccount_sid": None,
+                                               "twilio_auth_token": None})
+    except Exception as e:
+        logger.error("Closed sub-account %s but could not clear it from tenant %s: "
+                     "%s", subaccount_sid, tenant_id, e)
 
 
 async def _provision_after_twilio(

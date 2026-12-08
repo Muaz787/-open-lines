@@ -580,6 +580,52 @@ async def send_platform_minutes_alert_email(*, total_minutes: int, threshold: in
     )
 
 
+def send_signup_failure_alert_email(
+    *,
+    business_name: str,
+    country: str,
+    industry: str,
+    website_url: str,
+    status_code: int,
+    detail: str,
+) -> bool:
+    """Ops alert to the founder when a signup fails server-side.
+
+    Sync on purpose (Resend's client is sync): callers run it off the event loop.
+    Signups failed silently for 9+ days in Nov/Dec 2026 while Pinecone was
+    suspended; this is so the next outage of that kind shows up the same day.
+    """
+    to = os.getenv("PLATFORM_ALERT_EMAIL", SUPPORT_EMAIL)
+    detail = (detail or "")[:600]
+    rows = "".join(
+        f'<tr><td style="padding:4px 12px 4px 0;color:#666">{_esc(k)}</td>'
+        f'<td style="padding:4px 0;color:{_INK}">{_esc(v)}</td></tr>'
+        for k, v in (("Business", business_name), ("Country", country),
+                     ("Industry", industry), ("Website", website_url or "—"),
+                     ("HTTP status", status_code))
+    )
+    body = f"""
+      <p style="margin:0 0 14px;font-size:15px;color:{_INK}">
+        A signup just failed on the server. The customer saw an error and has no
+        working line. Nothing was charged: the trial only starts after a number is live.</p>
+      <table style="font-size:14px;margin:0 0 14px">{rows}</table>
+      <p style="margin:0 0 6px;font-size:13px;color:#666">Error</p>
+      <pre style="margin:0;padding:10px;background:#f6f6f4;font-size:12px;white-space:pre-wrap;word-break:break-word">{_esc(detail)}</pre>
+    """
+    html_body = _layout(
+        heading="⚠️ A signup failed",
+        body_html=body,
+        cta="Open admin",
+        cta_url=f"{FRONTEND_URL}/admin/tenants",
+        preheader=f"Signup failed for {business_name}: {detail[:80]}",
+    )
+    return _send(
+        to=to,
+        subject=f"Signup failed — {business_name} ({country or '?'})",
+        html_body=html_body,
+    )
+
+
 # ---------------------------------------------------------------------------
 # Trial reminders (promotional — unsubscribe required; skip if opted out)
 # ---------------------------------------------------------------------------
