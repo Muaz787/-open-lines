@@ -22,7 +22,7 @@ const LINKS = [
   { href: '/pricing',      label: 'Pricing' },
 ]
 
-// Shared top nav for the marketing sub-pages. Desktop shows the mid links;
+// Shared top nav for every marketing page, including the homepage. Desktop shows the mid links;
 // mobile uses a hamburger menu (matching the landing) so users can move between
 // pages without going back to the home page first.
 export default function SiteNav() {
@@ -35,7 +35,7 @@ export default function SiteNav() {
       <nav className="site-nav">
         <Link href="/" className="nav-logo">
           <LogoMark />
-          <span className="logo-name">Open Lines</span>
+          <span className="logo-name">open lines</span>
         </Link>
         <div className="nav-mid">
           {LINKS.map(l => (
@@ -43,13 +43,13 @@ export default function SiteNav() {
           ))}
         </div>
         <div className="nav-right">
-          <Link href="/onboarding" onClick={() => trackEvent('get_started_clicked', { location: 'subpage_nav' })}>
-            <button className="btn-nav">Get started</button>
-          </Link>
-          <Link href="/login" onClick={() => trackEvent('login_clicked', { location: 'subpage_nav' })}>
+          <Link href="/login" className="nav-signin" onClick={() => trackEvent('login_clicked', { location: 'nav' })}>
             <button className="btn-nav" style={{ background: 'transparent', color: 'var(--text-2)', border: '1px solid var(--border-2)' }}>
               Sign in
             </button>
+          </Link>
+          <Link href="/onboarding" onClick={() => trackEvent('get_started_clicked', { location: 'nav' })}>
+            <button className="btn-nav">Start free trial</button>
           </Link>
           {/* Hamburger — mobile only */}
           <button
@@ -90,8 +90,12 @@ export default function SiteNav() {
               </Link>
             ))}
             <Link href="/login" className="mobile-menu-link"
-              onClick={() => { trackEvent('login_clicked', { location: 'subpage_menu' }); closeMenu() }}>
+              onClick={() => { trackEvent('login_clicked', { location: 'mobile_menu' }); closeMenu() }}>
               Sign in
+            </Link>
+            <Link href="/onboarding" className="mobile-menu-link"
+              onClick={() => { trackEvent('get_started_clicked', { location: 'mobile_menu' }); closeMenu() }}>
+              Start free trial
             </Link>
           </motion.div>
         )}

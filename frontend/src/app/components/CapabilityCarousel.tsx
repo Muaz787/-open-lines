@@ -60,7 +60,7 @@ export default function CapabilityCarousel() {
           <div>
             <div className="sec-label" style={{ marginBottom: 16 }}>Capabilities</div>
             <h2 className="cap-title" style={{ fontFamily: 'var(--font-syne), sans-serif' }}>
-              What can your OpenLines<br />receptionist do on a call?
+              What can your Open Lines<br />receptionist do on a call?
             </h2>
           </div>
           <div className="cap-nav">
@@ -78,7 +78,7 @@ export default function CapabilityCarousel() {
           ref={trackRef}
           onScroll={update}
           role="region"
-          aria-label="What OpenLines can do"
+          aria-label="What Open Lines can do"
           tabIndex={0}
         >
           {CARDS.map((c, i) => (

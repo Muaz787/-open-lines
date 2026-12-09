@@ -1382,7 +1382,7 @@ export default function OnboardingPage() {
                 Your AI receptionist is ready
               </div>
               <div className="ready-number">
-                <span className="ready-number-label">Your OpenLines number</span>
+                <span className="ready-number-label">Your Open Lines number</span>
                 <span className="ready-number-value">{setup.phone.permanent}</span>
                 <span className="ready-number-status">Active</span>
               </div>

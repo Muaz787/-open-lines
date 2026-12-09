@@ -84,7 +84,7 @@ export default function PricingCards() {
                   })}
                 >
                   <button className={`pp-cta${plan.popular ? ' pp-cta-popular' : ''}`}>
-                    Get started →
+                    Start free trial
                   </button>
                 </Link>
 

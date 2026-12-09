@@ -155,7 +155,7 @@ export default function LearnArticle({ content: c }: { content: Article }) {
         ) : null}
 
         <div style={{ marginTop: 44, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <Link href="/onboarding"><button className="btn-trial">Start 7-Day Free Trial →</button></Link>
+          <Link href="/onboarding"><button className="btn-trial">Start free trial</button></Link>
           <Link href="/learn" style={{ fontSize: 14, fontWeight: 500, color: 'var(--text-2)', alignSelf: 'center' }}>← More guides</Link>
         </div>
       </article>

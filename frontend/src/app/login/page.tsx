@@ -113,7 +113,7 @@ export default function LoginPage() {
         <div style={{ marginTop: 20, textAlign: 'center', fontSize: 13, color: 'var(--text-3)' }}>
           Don&apos;t have an account?{' '}
           <Link href="/onboarding" style={{ color: 'var(--accent-text)', textDecoration: 'none' }}>
-            Get started
+            Start free trial
           </Link>
         </div>
       </div>

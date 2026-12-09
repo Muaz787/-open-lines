@@ -17,7 +17,7 @@ export default function PageCta({
         </p>
         <div className="pricing-cta-btns">
           <Link href="/onboarding" onClick={() => trackEvent('get_started_clicked', { location })}>
-            <button className="btn-main">Start for free →</button>
+            <button className="btn-main">Start free trial</button>
           </Link>
           <a
             href="https://calendly.com/open-lines/demo"

@@ -1,22 +1,13 @@
 import Link from 'next/link'
-import ElevenLabsGrantBadge from '../components/ElevenLabsGrantBadge'
 import type { Metadata } from 'next'
+import SiteNav from '../components/SiteNav'
+import SiteFooter from '../components/SiteFooter'
 
 export const metadata: Metadata = {
   title: 'Documentation — Open Lines AI',
   description: 'Learn how to set up your AI phone receptionist, connect calendars, sync HubSpot CRM, and configure your Open Lines account.',
   alternates: { canonical: '/docs' },
 }
-
-const LogoMark = () => (
-  <svg width="24" height="24" viewBox="0 0 28 28" fill="none" style={{ color: 'var(--text)', flexShrink: 0 }}>
-    <path d="M 15.9,3.2 A 11,11 0 0,1 15.9,24.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-    <path d="M 12.1,24.8 A 11,11 0 0,1 12.1,3.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-    <line x1="10.5" y1="12.5" x2="10.5" y2="16.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-    <line x1="14"   y1="9.5"  x2="14"   y2="18.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-    <line x1="17.5" y1="11.5" x2="17.5" y2="17"   stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-  </svg>
-)
 
 const QUICK_STEPS = [
   { n: '01', title: 'Create your account',        body: 'Sign up at openlines.ai and complete your business profile — name, industry, and contact preferences.' },
@@ -69,25 +60,7 @@ export default function DocsPage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)', color: 'var(--text)' }}>
 
-      <nav className="site-nav">
-        <Link href="/" className="nav-logo">
-          <LogoMark />
-          <span className="logo-name">open lines</span>
-        </Link>
-        <div className="nav-mid">
-          <Link href="/docs">Docs</Link>
-          <Link href="/support">Support</Link>
-          <Link href="/pricing">Pricing</Link>
-        </div>
-        <div className="nav-right">
-          <Link href="/login">
-            <button className="btn-nav" style={{ background: 'transparent', color: 'var(--text-2)', border: '1px solid var(--border-2)' }}>Sign in</button>
-          </Link>
-          <Link href="/onboarding">
-            <button className="btn-nav" style={{ background: 'var(--text)', color: 'var(--bg)' }}>Get started</button>
-          </Link>
-        </div>
-      </nav>
+      <SiteNav />
 
       {/* Hero */}
       <div className="pricing-hero">
@@ -172,7 +145,7 @@ export default function DocsPage() {
 
         {/* Calendar */}
         <Section id="calendar" label="Calendar" title="Connecting Google Calendar or Outlook" subtitle="Your AI receptionist checks real-time availability and books appointments directly into your calendar.">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12, marginBottom: 16 }}>
             {[
               { name: 'Google Calendar', steps: ['Go to Account → Calendar', 'Click "Connect Google Calendar"', 'Sign in and grant access', 'Set business hours and appointment duration'] },
               { name: 'Microsoft Outlook', steps: ['Go to Account → Calendar', 'Click "Connect Outlook"', 'Sign in with your Microsoft account', 'Set your availability preferences'] },
@@ -257,7 +230,7 @@ export default function DocsPage() {
 
         {/* Troubleshooting */}
         <Section id="troubleshooting" label="Troubleshooting" title="Common issues & fixes" subtitle="Most issues resolve with a reconnect or a Knowledge Base update.">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
             {TROUBLESHOOTING.map(({ title, steps }) => (
               <div key={title} style={{ padding: '16px 18px', background: 'var(--bg-2)', border: '1px solid var(--border)', borderRadius: 12 }}>
                 <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 10 }}>{title}</div>
@@ -304,16 +277,7 @@ export default function DocsPage() {
 
       </div>
 
-      <footer style={{ borderTop: '1px solid var(--border)', padding: '28px 40px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
-        <Link href="/" className="nav-logo"><LogoMark /><span className="logo-name">open lines</span></Link>
-        <div style={{ display: 'flex', gap: 20, fontSize: 12, color: 'var(--text-3)' }}>
-          <Link href="/privacy" style={{ color: 'inherit', textDecoration: 'none' }}>Privacy</Link>
-          <Link href="/terms"   style={{ color: 'inherit', textDecoration: 'none' }}>Terms</Link>
-          <Link href="/support" style={{ color: 'inherit', textDecoration: 'none' }}>Support</Link>
-          <a href="mailto:support@openlines.ai" style={{ color: 'inherit', textDecoration: 'none' }}>support@openlines.ai</a>
-        </div>
-        <ElevenLabsGrantBadge />
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

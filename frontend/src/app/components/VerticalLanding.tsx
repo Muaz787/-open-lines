@@ -64,7 +64,7 @@ function TrialCta({ slug, location, secondary = true }: { slug: string; location
           href={TRIAL_HREF}
           onClick={() => trackEvent('get_started_clicked', { location, vertical: slug, ...getUtmParams() })}
         >
-          <button className="btn-trial">Start 7-Day Free Trial →</button>
+          <button className="btn-trial">Start free trial</button>
         </Link>
         {secondary && (
           <a
@@ -73,7 +73,7 @@ function TrialCta({ slug, location, secondary = true }: { slug: string; location
             rel="noopener noreferrer"
             onClick={() => trackEvent('demo_cta_clicked', { location, vertical: slug, ...getUtmParams() })}
           >
-            <button className="btn-ghost" style={{ padding: '15px 26px', fontSize: 15 }}>Book a 15-min demo</button>
+            <button className="btn-ghost" style={{ padding: '15px 26px', fontSize: 15 }}>Book a demo</button>
           </a>
         )}
       </div>

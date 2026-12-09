@@ -261,7 +261,7 @@ function SettingsPage() {
                   Call summary notifications
                 </label>
                 <div className="db-field-help" style={{ marginBottom: 14 }}>
-                  Choose where OpenLines should send a quick recap after each call.
+                  Choose where Open Lines should send a quick recap after each call.
                 </div>
                 <NotificationPreferences
                   tenantId={tenantId}
