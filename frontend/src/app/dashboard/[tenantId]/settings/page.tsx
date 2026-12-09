@@ -306,7 +306,7 @@ function SettingsPage() {
                     <button type="button" aria-label="Move down" onClick={() => movePriority(i, 1)} disabled={i === priorities.length - 1}
                       style={{ cursor: i === priorities.length - 1 ? 'default' : 'pointer', opacity: i === priorities.length - 1 ? 0.3 : 1, background: 'none', border: 'none', fontSize: 14 }}>▼</button>
                     <button type="button" aria-label="Remove" onClick={() => setPriorities(list => list.filter(x => x !== p))}
-                      style={{ cursor: 'pointer', background: 'none', border: 'none', fontSize: 15, color: 'var(--db-muted)' }}>✕</button>
+                      style={{ cursor: 'pointer', background: 'none', border: 'none', fontSize: 16, color: 'var(--db-muted)' }}>✕</button>
                   </div>
                 ))}
                 {PRIORITY_OPTIONS.filter(o => !priorities.includes(o)).length > 0 && (

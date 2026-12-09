@@ -33,7 +33,7 @@ interface OverviewData {
   }[]
 }
 
-function BarChart({ data, color = '#3dba72' }: { data: { date: string; count: number }[]; color?: string }) {
+function BarChart({ data }: { data: { date: string; count: number }[] }) {
   const max = Math.max(...data.map(d => d.count), 1)
   return (
     <div className="adm-chart-wrap">
@@ -42,7 +42,7 @@ function BarChart({ data, color = '#3dba72' }: { data: { date: string; count: nu
           key={d.date}
           className="adm-chart-bar"
           title={`${d.date}: ${d.count}`}
-          style={{ height: `${Math.max(2, Math.round((d.count / max) * 52))}px`, background: d.count > 0 ? color + '33' : undefined, borderColor: d.count > 0 ? color + '66' : undefined }}
+          style={{ height: `${Math.max(2, Math.round((d.count / max) * 52))}px` }}
         />
       ))}
     </div>
@@ -128,13 +128,13 @@ export default function AdminOverview() {
 
       <div className="adm-chart-grid">
         {[
-          { label: 'Signups (30d)', data: data.signups_30d, color: '#4f6ef7' },
-          { label: 'Calls (30d)', data: data.calls_30d, color: '#3dba72' },
-          { label: 'Appointments (30d)', data: data.appointments_30d, color: '#d97706' },
+          { label: 'Signups (30d)', data: data.signups_30d },
+          { label: 'Calls (30d)', data: data.calls_30d },
+          { label: 'Appointments (30d)', data: data.appointments_30d },
         ].map(c => (
           <div key={c.label} className="adm-section" style={{ marginBottom: 0 }}>
             <div className="adm-section-title">{c.label}</div>
-            <BarChart data={c.data} color={c.color} />
+            <BarChart data={c.data} />
           </div>
         ))}
       </div>

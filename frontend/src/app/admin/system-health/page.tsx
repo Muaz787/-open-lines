@@ -113,7 +113,7 @@ export default function SystemHealthPage() {
                 {data.recent_failures.map(f => (
                   <tr key={f.id} className="no-hover">
                     <td style={{ whiteSpace: 'nowrap', fontSize: 12 }}>{timeAgo(f.at)}</td>
-                    <td style={{ fontFamily: 'monospace', fontSize: 11, color: 'var(--db-danger-text)' }}>
+                    <td style={{ fontFamily: 'monospace', fontSize: 12, color: 'var(--db-danger-text)' }}>
                       {f.error ?? '(no error message)'}
                     </td>
                   </tr>

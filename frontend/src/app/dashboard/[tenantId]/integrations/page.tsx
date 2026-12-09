@@ -348,7 +348,7 @@ function IntegrationsPage() {
                     'Revoke a key anytime to instantly disconnect',
                   ].map(f => (
                     <div key={f} style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
-                      <span style={{ color: 'var(--db-accent-text)', fontSize: 11, flexShrink: 0 }}>✓</span>
+                      <span style={{ color: 'var(--db-accent-text)', fontSize: 12, flexShrink: 0 }}>✓</span>
                       <span style={{ fontSize: 12, color: 'var(--db-text-2)' }}>{f}</span>
                     </div>
                   ))}
@@ -362,7 +362,7 @@ function IntegrationsPage() {
                   <>
                     {/* API base URL */}
                     <div style={{ marginBottom: 14 }}>
-                      <div style={{ fontSize: 11, color: 'var(--db-muted)', marginBottom: 4 }}>API base URL</div>
+                      <div style={{ fontSize: 12, color: 'var(--db-muted)', marginBottom: 4 }}>API base URL</div>
                       <code style={{
                         display: 'block', fontSize: 12, padding: '8px 10px', borderRadius: 6,
                         background: 'var(--db-bg-2)', border: '1px solid var(--db-border)', wordBreak: 'break-all',
@@ -414,9 +414,9 @@ function IntegrationsPage() {
                               <div style={{ minWidth: 0 }}>
                                 <div style={{ fontSize: 12, fontWeight: 500, color: 'var(--db-text)' }}>
                                   {k.label || 'API key'}{' '}
-                                  <code style={{ fontSize: 11, color: 'var(--db-faint)' }}>{k.key_prefix}…</code>
+                                  <code style={{ fontSize: 12, color: 'var(--db-faint)' }}>{k.key_prefix}…</code>
                                 </div>
-                                <div style={{ fontSize: 11, color: 'var(--db-faint)' }}>
+                                <div style={{ fontSize: 12, color: 'var(--db-faint)' }}>
                                   {revoked ? 'Revoked' : (k.last_used_at ? 'Active · in use' : 'Active · never used')}
                                 </div>
                               </div>
@@ -490,7 +490,7 @@ function IntegrationCard({
       }}>
         <div style={{ flexShrink: 0, marginTop: 2 }}>{icon}</div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--db-text)', marginBottom: 5 }}>{title}</div>
+          <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--db-text)', marginBottom: 5 }}>{title}</div>
           <div style={{ fontSize: 13, color: 'var(--db-muted)', lineHeight: 1.6, marginBottom: 10 }}>{description}</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
             {features.map(f => (
@@ -516,7 +516,7 @@ function IntegrationCard({
                 <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--db-accent-text)' }}>Connected</span>
               </div>
               {connectedLabel && (
-                <div style={{ fontSize: 11, color: 'var(--db-faint)', marginTop: 2 }}>{connectedLabel}</div>
+                <div style={{ fontSize: 12, color: 'var(--db-faint)', marginTop: 2 }}>{connectedLabel}</div>
               )}
             </div>
             <button className="db-btn db-btn--ghost db-btn--sm" onClick={onDisconnect} disabled={disconnecting}>

@@ -59,7 +59,7 @@ function ProgressBar({ pct }: { pct: number }) {
         />
       </div>
       {pct > 100 && (
-        <div style={{ fontSize: 10, color: 'var(--db-danger-text)', marginTop: 4, fontWeight: 600 }}>
+        <div style={{ fontSize: 12, color: 'var(--db-danger-text)', marginTop: 4, fontWeight: 600 }}>
           {Math.round(pct - 100)}% over limit — overage charges apply
         </div>
       )}
@@ -124,14 +124,14 @@ export default function UsagePage() {
               <div style={{ padding: '18px 18px 0' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16, flexWrap: 'wrap', gap: 8 }}>
                   <div>
-                    <div style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.07em', color: 'var(--db-muted)', marginBottom: 4 }}>
+                    <div style={{ fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.07em', color: 'var(--db-muted)', marginBottom: 4 }}>
                       Current Plan
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <span style={{ fontSize: 18, fontWeight: 700, color: 'var(--db-text)' }}>
                         {capitalize(usage.plan)}
                       </span>
-                      <span style={{ fontSize: 11, color: 'var(--db-muted)' }}>
+                      <span style={{ fontSize: 12, color: 'var(--db-muted)' }}>
                         {account.canChoosePlan ? PLAN_PRICE[usage.plan] ?? '' : ''}
                       </span>
                     </div>
@@ -141,7 +141,7 @@ export default function UsagePage() {
                     <div style={{ fontSize: 28, fontWeight: 700, color: barColor, fontFamily: 'var(--font-mono), monospace', letterSpacing: '-1px' }}>
                       {pct}%
                     </div>
-                    <div style={{ fontSize: 11, color: 'var(--db-muted)' }}>of allowance used</div>
+                    <div style={{ fontSize: 12, color: 'var(--db-muted)' }}>of allowance used</div>
                   </div>
                 </div>
 
@@ -149,7 +149,7 @@ export default function UsagePage() {
                 <div style={{ marginBottom: 6 }}>
                   <ProgressBar pct={pct} />
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: 'var(--db-faint)', marginBottom: 18, fontFamily: 'var(--font-mono), monospace' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--db-faint)', marginBottom: 18, fontFamily: 'var(--font-mono), monospace' }}>
                   <span>0 min</span>
                   <span>{Math.round(usage.minutes_included * 0.8)} min (80% marker)</span>
                   <span>{usage.minutes_included} min</span>
@@ -171,12 +171,12 @@ export default function UsagePage() {
                     padding: '16px 18px',
                     borderRight: i < arr.length - 1 ? '1px solid var(--db-border-lt)' : 'none',
                   }}>
-                    <div style={{ fontSize: 10, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.07em', color: 'var(--db-faint)', marginBottom: 6 }}>
+                    <div style={{ fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.07em', color: 'var(--db-faint)', marginBottom: 6 }}>
                       {label}
                     </div>
                     <div style={{ fontSize: 22, fontWeight: 700, color, fontFamily: 'var(--font-mono), monospace', letterSpacing: '-0.5px' }}>
                       {value.toLocaleString()}
-                      <span style={{ fontSize: 11, fontWeight: 400, color: 'var(--db-faint)', fontFamily: 'var(--font-dm), sans-serif', marginLeft: 3 }}>{unit}</span>
+                      <span style={{ fontSize: 12, fontWeight: 400, color: 'var(--db-faint)', fontFamily: 'var(--font-dm), sans-serif', marginLeft: 3 }}>{unit}</span>
                     </div>
                   </div>
                 ))}
@@ -188,7 +188,7 @@ export default function UsagePage() {
               <div className="db-section-card" style={{ marginBottom: 14 }}>
                 <div style={{ padding: '14px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
                   <div>
-                    <div style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.07em', color: 'var(--db-muted)', marginBottom: 4 }}>
+                    <div style={{ fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.07em', color: 'var(--db-muted)', marginBottom: 4 }}>
                       Overage Charges
                     </div>
                     <div style={{ fontSize: 13, color: 'var(--db-text-2)' }}>
@@ -197,7 +197,7 @@ export default function UsagePage() {
                         ${(usage.overage_cost_cents / 100).toFixed(2)}
                       </span>
                     </div>
-                    <div style={{ fontSize: 11, color: 'var(--db-faint)', marginTop: 3 }}>
+                    <div style={{ fontSize: 12, color: 'var(--db-faint)', marginTop: 3 }}>
                       Billed automatically at end of billing period via Stripe
                     </div>
                   </div>
@@ -225,7 +225,7 @@ export default function UsagePage() {
                         })}
                       </span>
                     </span>
-                    <span style={{ fontSize: 11, color: 'var(--db-faint)', marginLeft: 8 }}>
+                    <span style={{ fontSize: 12, color: 'var(--db-faint)', marginLeft: 8 }}>
                       · resets monthly
                     </span>
                   </div>
@@ -263,13 +263,13 @@ export default function UsagePage() {
                               <span className="db-badge db-badge--success">Current</span>
                             )}
                           </div>
-                          <div style={{ fontSize: 11, color: 'var(--db-faint)', marginTop: 2 }}>{note}</div>
+                          <div style={{ fontSize: 12, color: 'var(--db-faint)', marginTop: 2 }}>{note}</div>
                         </div>
                         <div style={{ textAlign: 'right' }}>
                           <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--db-text)', fontFamily: 'var(--font-mono), monospace' }}>
                             {mins.toLocaleString()} min
                           </div>
-                          <div style={{ fontSize: 11, color: 'var(--db-muted)' }}>{price}</div>
+                          <div style={{ fontSize: 12, color: 'var(--db-muted)' }}>{price}</div>
                         </div>
                         {!isCurrent && usage.plan !== 'business' && (
                           <Link

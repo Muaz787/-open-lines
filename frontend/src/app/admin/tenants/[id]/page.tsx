@@ -315,8 +315,8 @@ export default function TenantDetailPage() {
             <div className="adm-kv"><span className="adm-kv-key">Plan</span><span className="adm-kv-value">{tenant.subscription_plan ?? '—'}</span></div>
             <div className="adm-kv"><span className="adm-kv-key">Status</span><StatusBadge status={billingStatus(tenant)} /></div>
             <div className="adm-kv"><span className="adm-kv-key">Phone</span><span className="adm-kv-value" style={{ fontFamily: 'monospace' }}>{tenant.twilio_phone_number ?? '—'}</span></div>
-            <div className="adm-kv"><span className="adm-kv-key">Vapi assistant</span><span className="adm-kv-value" style={{ fontFamily: 'monospace', fontSize: 11 }}>{tenant.vapi_assistant_id ? tenant.vapi_assistant_id.slice(0, 16) + '…' : '—'}</span></div>
-            <div className="adm-kv"><span className="adm-kv-key">Stripe customer</span><span className="adm-kv-value" style={{ fontFamily: 'monospace', fontSize: 11 }}>{tenant.stripe_customer_id ?? '—'}</span></div>
+            <div className="adm-kv"><span className="adm-kv-key">Vapi assistant</span><span className="adm-kv-value" style={{ fontFamily: 'monospace', fontSize: 12 }}>{tenant.vapi_assistant_id ? tenant.vapi_assistant_id.slice(0, 16) + '…' : '—'}</span></div>
+            <div className="adm-kv"><span className="adm-kv-key">Stripe customer</span><span className="adm-kv-value" style={{ fontFamily: 'monospace', fontSize: 12 }}>{tenant.stripe_customer_id ?? '—'}</span></div>
             <div className="adm-kv"><span className="adm-kv-key">Active</span><span className="adm-kv-value">{tenant.is_active ? 'Yes' : 'No'}</span></div>
           </div>
         </div>
@@ -373,7 +373,7 @@ export default function TenantDetailPage() {
             <button className="adm-btn adm-btn-primary" onClick={reprovisionNumber} disabled={actionLoading}>
               {actionLoading ? 'Provisioning…' : 'Provision a new number'}
             </button>
-            <div style={{ fontSize: 11.5, color: 'var(--db-faint)', marginTop: 6, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 12, color: 'var(--db-faint)', marginTop: 6, lineHeight: 1.5 }}>
               Buys a new number on this tenant&rsquo;s existing Twilio subaccount and links it to
               their assistant. They won&rsquo;t get their old number back — it&rsquo;s released and
               may belong to someone else now.
@@ -395,7 +395,7 @@ export default function TenantDetailPage() {
               </button>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 420 }}>
-                <div style={{ fontSize: 12.5, color: 'var(--db-text-2)', lineHeight: 1.6 }}>
+                <div style={{ fontSize: 13, color: 'var(--db-text-2)', lineHeight: 1.6 }}>
                   This gives <strong>{tenant.twilio_phone_number}</strong> back to Twilio and
                   <strong> cannot be undone</strong>. Twilio may reassign it, and calls to it will
                   no longer reach this business. Type the number to confirm.
@@ -447,7 +447,7 @@ export default function TenantDetailPage() {
               <button className="adm-btn adm-btn-primary" onClick={() => setComp(true)} disabled={actionLoading}>Comp this tenant</button>
             )}
           </div>
-          <div style={{ fontSize: 11, color: 'var(--db-muted)', margin: '6px 0 14px' }}>
+          <div style={{ fontSize: 12, color: 'var(--db-muted)', margin: '6px 0 14px' }}>
             Comp keeps the line live with no trial expiry or subscription — and is excluded from revenue metrics.
           </div>
 
@@ -458,7 +458,7 @@ export default function TenantDetailPage() {
                   {billingCheck.account.paid_transition_open ? 'Close paid plan window' : 'Allow paid plan (7 days)'}
                 </button>
               </div>
-              <div style={{ fontSize: 11, color: 'var(--db-muted)', margin: '6px 0 14px' }}>
+              <div style={{ fontSize: 12, color: 'var(--db-muted)', margin: '6px 0 14px' }}>
                 Shows this account the plan picker. Comp or manual access continues until Stripe confirms payment; a failed or abandoned payment changes nothing.
               </div>
             </>
@@ -468,7 +468,7 @@ export default function TenantDetailPage() {
             Set plan (comp grant · current: {tenant.subscription_plan ?? 'none'})
           </div>
           {tenant.stripe_subscription_id ? (
-            <div style={{ fontSize: 11, color: 'var(--db-muted)' }}>Has a Stripe subscription — change the plan in Stripe, not here.</div>
+            <div style={{ fontSize: 12, color: 'var(--db-muted)' }}>Has a Stripe subscription — change the plan in Stripe, not here.</div>
           ) : (
             <div className="adm-btn-group">
               {(['starter', 'pro', 'business'] as const).map(p => (
@@ -500,7 +500,7 @@ export default function TenantDetailPage() {
                   <tr key={c.id} className="no-hover">
                     <td>{formatDate(c.created_at)}</td>
                     <td>{formatDuration(c.duration_secs)}</td>
-                    <td style={{ fontFamily: 'monospace', fontSize: 11, color: 'var(--db-muted)' }}>{c.vapi_call_id ?? '—'}</td>
+                    <td style={{ fontFamily: 'monospace', fontSize: 12, color: 'var(--db-muted)' }}>{c.vapi_call_id ?? '—'}</td>
                   </tr>
                 ))}
               </tbody>

@@ -147,7 +147,7 @@ export default function Sidebar({
       <Link href={href} className={`db-nav-item${active ? ' active' : ''}`} aria-current={active ? 'page' : undefined} onClick={click}>
         {active && <div className="db-nav-indicator" />}
         {icon}
-        {label}
+        <span className="db-nav-text">{label}</span>
         {badge}
       </Link>
     )
@@ -183,7 +183,7 @@ export default function Sidebar({
         {navItem(`${base}/integrations`, <IconIntegrations />, 'Integrations')}
         {navItem(`${base}/payments`, <IconPayments />, 'Deposit Collection')}
         {navItem(`${base}/settings`, <IconSettings />, 'Settings')}
-        {navItem(`${base}/subscription`, <IconBilling />, <>Billing &amp; Payments</>, planBadge())}
+        {navItem(`${base}/subscription`, <IconBilling />, 'Billing', planBadge())}
         {navItem(`${base}/usage`, <IconUsage />, 'Usage')}
         {mobile && (
           <div style={{ marginTop: 8, borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: 8 }}>

@@ -84,7 +84,7 @@ function SeverityDot({ severity }: { severity: Severity }) {
 function ConfidenceChip({ pct, n, confidence }: { pct: number; n: number; confidence: string }) {
   return (
     <span style={{
-      fontSize: 10.5, fontWeight: 600, color: 'var(--db-muted)', whiteSpace: 'nowrap',
+      fontSize: 12, fontWeight: 600, color: 'var(--db-muted)', whiteSpace: 'nowrap',
       background: 'var(--db-bg)', border: '1px solid var(--db-border)', borderRadius: 20, padding: '2px 9px',
     }}>
       {confidence[0].toUpperCase() + confidence.slice(1)} · {pct}% · {n} {n === 1 ? 'convo' : 'convos'}
@@ -96,7 +96,7 @@ function SeverityTag({ severity }: { severity: Severity }) {
   const s = SEV[severity]
   return (
     <span style={{
-      fontSize: 9.5, fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase',
+      fontSize: 12, fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase',
       color: s.color, background: s.bg, borderRadius: 4, padding: '2px 7px', whiteSpace: 'nowrap',
     }}>{s.label}</span>
   )
@@ -106,8 +106,8 @@ function Metric({ label, value, sub }: { label: string; value: React.ReactNode; 
   return (
     <div className="ai-metric">
       <div style={{ fontSize: 22, fontWeight: 700, color: 'var(--db-text)', letterSpacing: '-0.5px', lineHeight: 1.1 }}>{value}</div>
-      <div style={{ fontSize: 11.5, color: 'var(--db-muted)', marginTop: 3 }}>{label}</div>
-      {sub && <div style={{ fontSize: 10.5, color: 'var(--db-faint)', marginTop: 1 }}>{sub}</div>}
+      <div style={{ fontSize: 12, color: 'var(--db-muted)', marginTop: 3 }}>{label}</div>
+      {sub && <div style={{ fontSize: 12, color: 'var(--db-faint)', marginTop: 1 }}>{sub}</div>}
     </div>
   )
 }
@@ -117,7 +117,7 @@ function SectionTitle({ children, count }: { children: React.ReactNode; count?: 
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '4px 0 12px' }}>
       <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--db-faint)' }}>{children}</span>
       {count != null && count > 0 && (
-        <span style={{ fontSize: 11, color: 'var(--db-faint)', fontWeight: 500 }}>{count}</span>
+        <span style={{ fontSize: 12, color: 'var(--db-faint)', fontWeight: 500 }}>{count}</span>
       )}
     </div>
   )
@@ -160,13 +160,13 @@ export default function AiInsights({ tenantId, businessName }: { tenantId: strin
           <div className="db-section-icon" style={{ background: '#f5f0fe' }}><Sparkles size={14} aria-hidden /></div>
           <span className="db-section-name">AI Insights</span>
           {data?.window_label && hasContent && (
-            <span style={{ fontSize: 11, color: 'var(--db-faint)', marginLeft: 4 }}>· {data.window_label}</span>
+            <span style={{ fontSize: 12, color: 'var(--db-faint)', marginLeft: 4 }}>· {data.window_label}</span>
           )}
         </div>
         {hasContent && (
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             {data?.generated_at && (
-              <span style={{ fontSize: 11, color: 'var(--db-faint)', marginRight: 2 }}>Updated {timeAgo(data.generated_at)}</span>
+              <span style={{ fontSize: 12, color: 'var(--db-faint)', marginRight: 2 }}>Updated {timeAgo(data.generated_at)}</span>
             )}
             <button className="db-btn db-btn--ghost db-btn--sm" onClick={printReport} title="Download or print this report">
               ↓ PDF / Print
@@ -240,7 +240,7 @@ export default function AiInsights({ tenantId, businessName }: { tenantId: strin
             <Metric label="Knowledge gaps" value={p.knowledge_gaps_detected} />
           </div>
           {p.conversion_note && (
-            <div style={{ fontSize: 11.5, color: 'var(--db-faint)', marginTop: 10, lineHeight: 1.5 }}>ⓘ {p.conversion_note}</div>
+            <div style={{ fontSize: 12, color: 'var(--db-faint)', marginTop: 10, lineHeight: 1.5 }}>ⓘ {p.conversion_note}</div>
           )}
 
           {/* 2 — Insights (observations) */}
@@ -253,7 +253,7 @@ export default function AiInsights({ tenantId, businessName }: { tenantId: strin
                     <div className="ai-card-head">
                       <div style={{ display: 'flex', gap: 9 }}>
                         <SeverityDot severity={it.severity} />
-                        <span style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--db-text)' }}>{it.title}</span>
+                        <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--db-text)' }}>{it.title}</span>
                       </div>
                       <ConfidenceChip pct={it.confidence_pct} n={it.sample_size} confidence={it.confidence} />
                     </div>
@@ -274,7 +274,7 @@ export default function AiInsights({ tenantId, businessName }: { tenantId: strin
                     <div className="ai-card-head">
                       <div style={{ display: 'flex', gap: 9, alignItems: 'center', flexWrap: 'wrap' }}>
                         <SeverityDot severity={it.severity} />
-                        <span style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--db-text)' }}>{it.title}</span>
+                        <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--db-text)' }}>{it.title}</span>
                         <SeverityTag severity={it.severity} />
                       </div>
                       <ConfidenceChip pct={it.confidence_pct} n={it.sample_size} confidence={it.confidence} />
@@ -301,7 +301,7 @@ export default function AiInsights({ tenantId, businessName }: { tenantId: strin
                     <div className="ai-card-head">
                       <div style={{ display: 'flex', gap: 9 }}>
                         <SeverityDot severity={it.severity} />
-                        <span style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--db-text)' }}>{it.title}</span>
+                        <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--db-text)' }}>{it.title}</span>
                       </div>
                       <ConfidenceChip pct={it.confidence_pct} n={it.sample_size} confidence={it.confidence} />
                     </div>
@@ -328,7 +328,7 @@ export default function AiInsights({ tenantId, businessName }: { tenantId: strin
 function ActionRow({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
     <div style={{ fontSize: 13, lineHeight: 1.55 }}>
-      <span style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--db-faint)', marginRight: 7 }}>{label}</span>
+      <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--db-faint)', marginRight: 7 }}>{label}</span>
       <span style={{ color: strong ? 'var(--db-text)' : 'var(--db-text-2)', fontWeight: strong ? 600 : 400 }}>{value}</span>
     </div>
   )

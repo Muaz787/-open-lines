@@ -200,7 +200,7 @@ function LeadsPage() {
                           {lead.name || 'Unknown caller'}
                         </div>
                         {lead.phone && (
-                          <div style={{ fontSize: 11, color: 'var(--db-muted)', marginTop: 1 }}>{lead.phone}</div>
+                          <div style={{ fontSize: 12, color: 'var(--db-muted)', marginTop: 1 }}>{lead.phone}</div>
                         )}
                       </div>
 
@@ -224,7 +224,7 @@ function LeadsPage() {
                       </span>
 
                       {/* Time — last activity (falls back to creation) */}
-                      <div style={{ fontSize: 11, color: 'var(--db-faint)', whiteSpace: 'nowrap', flexShrink: 0 }}>
+                      <div style={{ fontSize: 12, color: 'var(--db-faint)', whiteSpace: 'nowrap', flexShrink: 0 }}>
                         {timeAgo(lead.updated_at || lead.created_at)}
                       </div>
 
@@ -248,7 +248,7 @@ function LeadsPage() {
                             {/* Key details */}
                             {lead.metadata?.key_details && Object.keys(lead.metadata.key_details).length > 0 && (
                               <div>
-                                <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--db-muted)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Details</div>
+                                <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--db-muted)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Details</div>
                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                                   {Object.entries(lead.metadata.key_details).map(([k, v]) => (
                                     <div key={k} className="db-chip">
@@ -268,7 +268,7 @@ function LeadsPage() {
 
                             {/* Status update */}
                             <div style={{ display: 'flex', gap: 6, alignItems: 'center', marginTop: 2, flexWrap: 'wrap' }}>
-                              <span style={{ fontSize: 11, color: 'var(--db-muted)' }}>Mark as:</span>
+                              <span style={{ fontSize: 12, color: 'var(--db-muted)' }}>Mark as:</span>
                               {(['new', 'contacted', 'converted'] as const).map(s => (
                                 <button
                                   key={s}

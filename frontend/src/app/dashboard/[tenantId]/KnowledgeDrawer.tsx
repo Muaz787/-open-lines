@@ -215,7 +215,7 @@ export function KnowledgeDrawer({ tenantId, websiteUrl, lastCrawlAt, onClose }: 
   }
 
   const labelStyle: React.CSSProperties = {
-    fontSize: 10, fontWeight: 700, letterSpacing: '0.08em',
+    fontSize: 12, fontWeight: 700, letterSpacing: '0.08em',
     textTransform: 'uppercase', color: 'var(--text-3)', marginBottom: 10,
   }
   const okColor  = 'var(--accent)'
@@ -246,10 +246,10 @@ export function KnowledgeDrawer({ tenantId, websiteUrl, lastCrawlAt, onClose }: 
           position: 'sticky', top: 0, background: 'var(--bg-2)', zIndex: 1,
         }}>
           <div>
-            <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)', fontFamily: 'var(--font-syne), sans-serif' }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)', fontFamily: 'var(--font-syne), sans-serif' }}>
               Knowledge Base
             </div>
-            <div style={{ fontSize: 11, color: 'var(--text-3)', marginTop: 2 }}>
+            <div style={{ fontSize: 12, color: 'var(--text-3)', marginTop: 2 }}>
               What your AI knows about your business
             </div>
           </div>
@@ -289,7 +289,7 @@ export function KnowledgeDrawer({ tenantId, websiteUrl, lastCrawlAt, onClose }: 
                           fontSize: 12, color: 'var(--text)', fontWeight: 500,
                           overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                         }}>{e.label}</div>
-                        <div style={{ fontSize: 10, color: 'var(--text-3)', marginTop: 1 }}>
+                        <div style={{ fontSize: 12, color: 'var(--text-3)', marginTop: 1 }}>
                           {e.type} · {timeAgoShort(e.added_at)}
                         </div>
                       </div>
@@ -341,12 +341,12 @@ export function KnowledgeDrawer({ tenantId, websiteUrl, lastCrawlAt, onClose }: 
               </button>
             )}
             {urlMsg && (
-              <div style={{ fontSize: 11, marginTop: 6, color: urlMsg === 'URL saved.' ? okColor : errColor }}>
+              <div style={{ fontSize: 12, marginTop: 6, color: urlMsg === 'URL saved.' ? okColor : errColor }}>
                 {urlMsg}
               </div>
             )}
             {lastCrawlAt && (
-              <div style={{ fontSize: 11, color: 'var(--text-3)', marginTop: 8 }}>
+              <div style={{ fontSize: 12, color: 'var(--text-3)', marginTop: 8 }}>
                 Last synced {new Date(lastCrawlAt).toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' })}
               </div>
             )}
@@ -360,7 +360,7 @@ export function KnowledgeDrawer({ tenantId, websiteUrl, lastCrawlAt, onClose }: 
               {syncLoading ? 'Syncing…' : 'Re-sync Website'}
             </button>
             {syncMsg && (
-              <div style={{ fontSize: 11, marginTop: 8, color: syncMsg.startsWith('Synced') ? okColor : errColor }}>
+              <div style={{ fontSize: 12, marginTop: 8, color: syncMsg.startsWith('Synced') ? okColor : errColor }}>
                 {syncMsg}
               </div>
             )}
@@ -392,7 +392,7 @@ export function KnowledgeDrawer({ tenantId, websiteUrl, lastCrawlAt, onClose }: 
               <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--text)' }}>
                 {uploadLoading ? 'Uploading…' : 'Drop files or click to browse'}
               </div>
-              <div style={{ fontSize: 11, color: 'var(--text-3)', marginTop: 4 }}>
+              <div style={{ fontSize: 12, color: 'var(--text-3)', marginTop: 4 }}>
                 PDF, Word, Excel, images, TXT, CSV · scanned files supported
               </div>
             </div>
@@ -401,7 +401,7 @@ export function KnowledgeDrawer({ tenantId, websiteUrl, lastCrawlAt, onClose }: 
                 {uploadResults.map((r, i) => (
                   <div key={i} style={{
                     display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                    fontSize: 11, padding: '6px 10px', borderRadius: 6,
+                    fontSize: 12, padding: '6px 10px', borderRadius: 6,
                     background: r.status === 'ok' ? 'var(--accent-dim)' : 'rgba(255,59,48,0.08)',
                     color: r.status === 'ok' ? okColor : errColor,
                   }}>
@@ -440,7 +440,7 @@ export function KnowledgeDrawer({ tenantId, websiteUrl, lastCrawlAt, onClose }: 
               {textLoading ? 'Processing…' : 'Add to Knowledge Base'}
             </button>
             {textMsg && (
-              <div style={{ fontSize: 11, marginTop: 8, color: textMsg.startsWith('Added') ? okColor : errColor }}>
+              <div style={{ fontSize: 12, marginTop: 8, color: textMsg.startsWith('Added') ? okColor : errColor }}>
                 {textMsg}
               </div>
             )}
@@ -461,7 +461,7 @@ export function KnowledgeDrawer({ tenantId, websiteUrl, lastCrawlAt, onClose }: 
               {repairLoading ? 'Updating…' : 'Update AI Prompt'}
             </button>
             {repairMsg && (
-              <div style={{ fontSize: 11, marginTop: 8, color: repairMsg.startsWith('AI prompt') ? okColor : errColor }}>
+              <div style={{ fontSize: 12, marginTop: 8, color: repairMsg.startsWith('AI prompt') ? okColor : errColor }}>
                 {repairMsg}
               </div>
             )}
@@ -483,7 +483,7 @@ export function KnowledgeDrawer({ tenantId, websiteUrl, lastCrawlAt, onClose }: 
               {clearLoading ? 'Clearing…' : 'Clear Knowledge Base'}
             </button>
             {clearMsg && (
-              <div style={{ fontSize: 11, marginTop: 8, color: clearMsg.startsWith('Knowledge') ? okColor : errColor }}>
+              <div style={{ fontSize: 12, marginTop: 8, color: clearMsg.startsWith('Knowledge') ? okColor : errColor }}>
                 {clearMsg}
               </div>
             )}
