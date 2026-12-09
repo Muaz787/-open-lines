@@ -42,10 +42,6 @@ export default function SiteFooter() {
           <Link href="/dpa">DPA</Link>
           <Link href="/subprocessors">Sub-processors</Link>
         </div>
-        <div className="status-bar">
-          <div className="st-dot" />
-          All systems operational
-        </div>
         <ElevenLabsGrantBadge />
       </div>
     </footer>

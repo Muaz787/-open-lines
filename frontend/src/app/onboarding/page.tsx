@@ -663,7 +663,7 @@ export default function OnboardingPage() {
                 Your AI receptionist, live in minutes
               </div>
               <div className="ob-sub">
-                Your AI answers every call from day one — set it up in under 5 minutes.
+                Your AI answers every call from day one — set it up in under 10 minutes.
                 Free for 7 days, cancel anytime before you&rsquo;re charged.
               </div>
 
@@ -730,7 +730,7 @@ export default function OnboardingPage() {
                   }}>
                     <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', marginBottom: 6 }}>No website? No problem.</div>
                     <div style={{ fontSize: 13, color: 'var(--text-2)', lineHeight: 1.6 }}>
-                      You can still create your AI receptionist. We&rsquo;ll guide you through a quick setup in under 5 minutes.
+                      You can still create your AI receptionist. We&rsquo;ll guide you through a quick setup in under 10 minutes.
                     </div>
                   </div>
                   <button type="button" className="btn-submit"
