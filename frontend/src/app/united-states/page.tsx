@@ -39,10 +39,10 @@ const UNITED_STATES: VerticalContent = {
   solutionHeading: 'Answers, books, and keeps the record straight',
   solutionSub: 'Not an answering service taking messages. It reads live availability and writes the appointment into the calendar your staff already work from.',
   features: [
-    { icon: '📍', title: 'Your own area code', body: 'A 212, a 312, a 415 — or keep the number already printed on your trucks and forward it. Customers dial what they have always dialled.' },
-    { icon: '🌎', title: 'Covers every zone at once', body: 'The same arrangement answers a seven a.m. call in Boston and a seven p.m. one in Seattle, without anybody being scheduled for either.' },
-    { icon: '📅', title: 'Books into your calendar', body: 'Google Calendar, Outlook or Square Appointments. The slot is written in as it is offered, so the next caller cannot be given it.' },
-    { icon: '⚖️', title: 'Disclosure on every call', body: 'Callers are told at the start that the call is handled by an automated assistant and that it is recorded — which is also the practical answer to two-party-consent states.' },
+    { icon: 'pin', title: 'Your own area code', body: 'A 212, a 312, a 415 — or keep the number already printed on your trucks and forward it. Customers dial what they have always dialled.' },
+    { icon: 'globe', title: 'Covers every zone at once', body: 'The same arrangement answers a seven a.m. call in Boston and a seven p.m. one in Seattle, without anybody being scheduled for either.' },
+    { icon: 'calendar', title: 'Books into your calendar', body: 'Google Calendar, Outlook or Square Appointments. The slot is written in as it is offered, so the next caller cannot be given it.' },
+    { icon: 'scale', title: 'Disclosure on every call', body: 'Callers are told at the start that the call is handled by an automated assistant and that it is recorded — which is also the practical answer to two-party-consent states.' },
   ],
 
   setup: {

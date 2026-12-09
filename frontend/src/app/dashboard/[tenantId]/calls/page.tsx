@@ -278,7 +278,7 @@ export default function CallsPage() {
                               <div style={{ fontSize: 12, color: 'var(--db-muted)', padding: '8px 0' }}>Loading transcript…</div>
                             ) : detail?.transcript ? (
                               <>
-                                <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--db-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 10 }}>
+                                <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--db-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 10 }}>
                                   Transcript
                                 </div>
                                 <TranscriptLines text={detail.transcript} />

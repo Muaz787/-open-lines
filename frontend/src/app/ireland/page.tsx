@@ -39,10 +39,10 @@ const IRELAND: VerticalContent = {
   solutionHeading: 'Answering calls before the filing clears',
   solutionSub: 'The wait applies to the permanent Irish number, not to everything else. The rest is set up while the review runs.',
   features: [
-    { icon: '📞', title: 'A free test line in the meantime', body: 'While a genuine review is pending you get a temporary number to try the whole thing on. Calls to it are accounted separately and never reach your bill.' },
-    { icon: '⏳', title: 'Your trial waits for your number', body: 'The seven days do not begin at signup, at the card, at the filing, or when the test line starts working. They begin when your permanent +353 is live and verified at the provider — so you never spend trial days waiting on a regulator.' },
-    { icon: '📅', title: 'Everything else set up now', body: 'Your website read, calendar connected, answers written, notifications pointed where you want them. None of that waits on the filing.' },
-    { icon: '🇮🇪', title: 'Or forward the number you have', body: 'If you already hold an Irish number with a carrier, forwarding it sidesteps the issuing question entirely and works immediately.' },
+    { icon: 'phone', title: 'A free test line in the meantime', body: 'While a genuine review is pending you get a temporary number to try the whole thing on. Calls to it are accounted separately and never reach your bill.' },
+    { icon: 'hourglass', title: 'Your trial waits for your number', body: 'The seven days do not begin at signup, at the card, at the filing, or when the test line starts working. They begin when your permanent +353 is live and verified at the provider — so you never spend trial days waiting on a regulator.' },
+    { icon: 'calendar', title: 'Everything else set up now', body: 'Your website read, calendar connected, answers written, notifications pointed where you want them. None of that waits on the filing.' },
+    { icon: 'forward', title: 'Or forward the number you have', body: 'If you already hold an Irish number with a carrier, forwarding it sidesteps the issuing question entirely and works immediately.' },
   ],
 
   setup: {

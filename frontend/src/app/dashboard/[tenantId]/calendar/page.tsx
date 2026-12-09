@@ -299,7 +299,7 @@ function CalendarPage() {
             <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--db-text)', marginBottom: 4 }}>
               Calendar Integration
             </div>
-            <div style={{ fontSize: 11, color: 'var(--db-faint)', marginBottom: 16, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 12, color: 'var(--db-faint)', marginBottom: 16, lineHeight: 1.5 }}>
               Connect a calendar so the AI can check availability and book appointments in real time.
               {calStatus?.google_connected && calStatus?.microsoft_connected && (
                 <span style={{ color: 'var(--db-accent-text)', display: 'block', marginTop: 4 }}>
@@ -325,7 +325,7 @@ function CalendarPage() {
                 <div>
                   <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--db-text)' }}>Google Calendar</div>
                   {calStatus?.google_connected && (
-                    <div style={{ fontSize: 11, color: 'var(--db-accent-text)', marginTop: 1 }}>Connected</div>
+                    <div style={{ fontSize: 12, color: 'var(--db-accent-text)', marginTop: 1 }}>Connected</div>
                   )}
                 </div>
               </div>
@@ -366,7 +366,7 @@ function CalendarPage() {
                 <div>
                   <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--db-text)' }}>Microsoft Outlook</div>
                   {calStatus?.microsoft_connected && (
-                    <div style={{ fontSize: 11, color: 'var(--db-accent-text)', marginTop: 1 }}>
+                    <div style={{ fontSize: 12, color: 'var(--db-accent-text)', marginTop: 1 }}>
                       Connected{calStatus.microsoft_user_email ? ` · ${calStatus.microsoft_user_email}` : ''}
                     </div>
                   )}
@@ -401,7 +401,7 @@ function CalendarPage() {
             <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--db-text)', marginBottom: 4 }}>
               Availability
             </div>
-            <div style={{ fontSize: 11, color: 'var(--db-faint)', marginBottom: 16 }}>
+            <div style={{ fontSize: 12, color: 'var(--db-faint)', marginBottom: 16 }}>
               The AI will only offer and book appointments within these days, hours, and rules.
             </div>
 
@@ -468,7 +468,7 @@ function CalendarPage() {
                       ))}
                     </select>
                   </div>
-                  <span style={{ fontSize: 11, color: 'var(--db-faint)' }}>No appointments during this window</span>
+                  <span style={{ fontSize: 12, color: 'var(--db-faint)' }}>No appointments during this window</span>
                 </div>
               )}
             </div>
@@ -478,7 +478,7 @@ function CalendarPage() {
               <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--db-text-2)', marginBottom: 4 }}>
                 Team &amp; capacity
               </div>
-              <div style={{ fontSize: 11, color: 'var(--db-faint)', marginBottom: 10, lineHeight: 1.5 }}>
+              <div style={{ fontSize: 12, color: 'var(--db-faint)', marginBottom: 10, lineHeight: 1.5 }}>
                 {staff.length > 0
                   ? `Bookings are spread across your ${staff.length} team member${staff.length === 1 ? '' : 's'} — each takes one appointment per slot, and the AI can book a caller with whoever they ask for.`
                   : 'Set how many you can serve at once, or add named team members to track who handles each booking and let callers request someone by name.'}
@@ -487,7 +487,7 @@ function CalendarPage() {
               {/* Pooled capacity — only when no named staff */}
               {staff.length === 0 && (
                 <div style={{ marginBottom: 14 }}>
-                  <label style={{ fontSize: 11, color: 'var(--db-faint)', display: 'block', marginBottom: 4 }}>
+                  <label style={{ fontSize: 12, color: 'var(--db-faint)', display: 'block', marginBottom: 4 }}>
                     How many can you serve at the same time? (e.g. 4 chairs = 4)
                   </label>
                   <input
@@ -558,7 +558,7 @@ function CalendarPage() {
                 </div>
                 <MicButton onResult={t => setBookingInstructions(prev => (prev.trim() ? prev.trim() + ' ' : '') + t)} />
               </div>
-              <div style={{ fontSize: 11, color: 'var(--db-faint)', marginBottom: 8 }}>
+              <div style={{ fontSize: 12, color: 'var(--db-faint)', marginBottom: 8 }}>
                 Plain English rules the AI should follow — type, or tap the mic to dictate.
                 e.g. &quot;Always ask if they&apos;re a new or returning client&quot; or &quot;Mention parking is free out back.&quot;
               </div>
@@ -636,7 +636,7 @@ function CalendarPage() {
                         <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--db-text)', lineHeight: 1 }}>
                           {new Date(appt.appointment_datetime).getDate()}
                         </div>
-                        <div style={{ fontSize: 10, color: 'var(--db-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginTop: 2 }}>
+                        <div style={{ fontSize: 12, color: 'var(--db-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginTop: 2 }}>
                           {new Date(appt.appointment_datetime).toLocaleDateString('en-US', { month: 'short' })}
                         </div>
                       </div>
@@ -667,7 +667,7 @@ function CalendarPage() {
                           {appt.duration_minutes && ` · ${appt.duration_minutes} min`}
                         </div>
                         {appt.caller_phone && (
-                          <div style={{ marginTop: 2, fontSize: 11, color: 'var(--db-faint)' }}>{appt.caller_phone}</div>
+                          <div style={{ marginTop: 2, fontSize: 12, color: 'var(--db-faint)' }}>{appt.caller_phone}</div>
                         )}
                       </div>
                     </div>

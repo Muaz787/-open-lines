@@ -44,12 +44,12 @@ const BARBERS: VerticalContent = {
   solutionHeading: 'It answers the way your shop would.',
   solutionSub: 'Give it your shop hours, cut prices and barbers. It fills open chairs and fields walk-in questions, so the clippers keep moving.',
   features: [
-    { icon: '💈', title: 'Books the right barber', body: 'Client wants a specific barber and service? It checks that barber’s availability and books an open time in your calendar.' },
-    { icon: '🚶', title: 'Handles walk-in questions', body: 'Explains your walk-in policy from your knowledge base and offers the next open appointment.' },
-    { icon: '🕒', title: 'Checks a barber’s times', body: 'When a caller asks for a barber by name, it checks that barber’s open times.' },
-    { icon: '💬', title: 'Answers common questions', body: 'Opening times, cut prices, directions and parking, pulled from what you’ve told it about the shop.' },
-    { icon: '📲', title: 'Confirms by text', body: 'Texts the client a confirmation after booking.' },
-    { icon: '🌙', title: 'Works 24/7', body: 'After close, weekends and holidays, your AI receptionist is there to take the call.' },
+    { icon: 'scissors', title: 'Books the right barber', body: 'Client wants a specific barber and service? It checks that barber’s availability and books an open time in your calendar.' },
+    { icon: 'footsteps', title: 'Handles walk-in questions', body: 'Explains your walk-in policy from your knowledge base and offers the next open appointment.' },
+    { icon: 'clock', title: 'Checks a barber’s times', body: 'When a caller asks for a barber by name, it checks that barber’s open times.' },
+    { icon: 'message', title: 'Answers common questions', body: 'Opening times, cut prices, directions and parking, pulled from what you’ve told it about the shop.' },
+    { icon: 'mobile', title: 'Confirms by text', body: 'Texts the client a confirmation after booking.' },
+    { icon: 'moon', title: 'Works 24/7', body: 'After close, weekends and holidays, your AI receptionist is there to take the call.' },
   ],
 
   setup: {

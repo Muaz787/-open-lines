@@ -44,12 +44,12 @@ const SALONS: VerticalContent = {
   solutionHeading: 'An AI receptionist set up around your salon.',
   solutionSub: 'It answers in a natural voice, uses the services and prices from your website and knowledge base, and books the service and stylist the client asks for, 24/7.',
   features: [
-    { icon: '📅', title: 'Books the right stylist', body: 'Takes the service and stylist the client asks for, checks availability and books it in your calendar.' },
-    { icon: '💬', title: 'Answers the FAQs', body: '“Do you do balayage?” “What’s parking like?” “How much for a full set?” — answered from your website and knowledge base.' },
-    { icon: '💳', title: 'Takes deposits', body: 'Texts a secure Stripe or Square payment link to secure the booking and help reduce no-shows (Pro & Business).' },
-    { icon: '👯', title: 'Handles group bookings', body: 'Takes the party size for bridal parties and events, and books around your availability.' },
-    { icon: '👋', title: 'Recognises returning clients', body: 'Greets returning callers by name, using their earlier calls.' },
-    { icon: '✉️', title: 'Confirms both ways', body: 'Texts the client a confirmation and sends you a summary after each call.' },
+    { icon: 'calendar', title: 'Books the right stylist', body: 'Takes the service and stylist the client asks for, checks availability and books it in your calendar.' },
+    { icon: 'message', title: 'Answers the FAQs', body: '“Do you do balayage?” “What’s parking like?” “How much for a full set?” — answered from your website and knowledge base.' },
+    { icon: 'card', title: 'Takes deposits', body: 'Texts a secure Stripe or Square payment link to secure the booking and help reduce no-shows (Pro & Business).' },
+    { icon: 'users', title: 'Handles group bookings', body: 'Takes the party size for bridal parties and events, and books around your availability.' },
+    { icon: 'returning', title: 'Recognises returning clients', body: 'Greets returning callers by name, using their earlier calls.' },
+    { icon: 'mail', title: 'Confirms both ways', body: 'Texts the client a confirmation and sends you a summary after each call.' },
   ],
 
   setup: {

@@ -193,7 +193,7 @@ export default function NotificationPreferences({
       {!compact && (
         <>
           <h2 className="np-title">How would you like to receive call summaries?</h2>
-          <p className="np-sub">Choose where OpenLines should send a quick recap after each
+          <p className="np-sub">Choose where Open Lines should send a quick recap after each
             call. You can change this anytime.</p>
         </>
       )}
@@ -216,7 +216,7 @@ export default function NotificationPreferences({
                 onClick={pickDashboard}>
           <span className="np-card-check" aria-hidden="true">{dashboardOnly ? '✓' : ''}</span>
           <span className="np-card-title">Dashboard only</span>
-          <span className="np-card-copy">Don&apos;t send notifications. I&apos;ll review calls in OpenLines.</span>
+          <span className="np-card-copy">Don&apos;t send notifications. I&apos;ll review calls in Open Lines.</span>
         </button>
       </div>
 

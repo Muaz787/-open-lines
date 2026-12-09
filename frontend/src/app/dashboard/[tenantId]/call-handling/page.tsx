@@ -62,7 +62,7 @@ function StepHeader({ n, title, help }: { n: number; title: string; help?: strin
         border: '1px solid var(--db-accent-border)',
       }}>{n}</span>
       <div>
-        <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--db-text)' }}>{title}</div>
+        <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--db-text)' }}>{title}</div>
         {help && <div style={{ fontSize: 13, color: 'var(--db-muted)', marginTop: 2, lineHeight: 1.5 }}>{help}</div>}
       </div>
     </div>
@@ -251,7 +251,7 @@ function CallHandlingPage() {
   return (
     <div style={{ padding: 28, maxWidth: 780 }}>
       <header style={{ marginBottom: 18 }}>
-        <h1 style={{ fontSize: 23, fontWeight: 600, color: 'var(--db-text)', margin: 0, letterSpacing: '-0.01em' }}>Call handling &amp; routing</h1>
+        <h1 style={{ fontSize: 22, fontWeight: 600, color: 'var(--db-text)', margin: 0, letterSpacing: '-0.01em' }}>Call handling &amp; routing</h1>
         <p style={{ fontSize: 14, color: 'var(--db-muted)', margin: '5px 0 0', lineHeight: 1.5, maxWidth: 620 }}>
           Answer routine calls with AI and transfer the ones that need a person to the right place — with a safe fallback if no one picks up.
         </p>
@@ -269,7 +269,7 @@ function CallHandlingPage() {
               boxShadow: routingActive ? '0 0 0 4px var(--db-accent-bg)' : 'none' }} />
             <div style={{ minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ fontWeight: 600, fontSize: 15, color: routingActive ? 'var(--db-accent-text)' : 'var(--db-text)' }}>Call routing</span>
+                <span style={{ fontWeight: 600, fontSize: 16, color: routingActive ? 'var(--db-accent-text)' : 'var(--db-text)' }}>Call routing</span>
                 <span className={`db-badge ${routingActive ? 'db-badge--success' : 'db-badge--neutral'}`}>{routingActive ? 'Live' : 'Off'}</span>
               </div>
               <div style={{ fontSize: 13, color: 'var(--db-muted)', marginTop: 3, lineHeight: 1.5 }}>
@@ -295,7 +295,7 @@ function CallHandlingPage() {
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 13,
                 color: s.done ? 'var(--db-text)' : 'var(--db-muted)' }}>
                 <span aria-hidden style={{ width: 16, height: 16, flex: '0 0 auto', borderRadius: '50%',
-                  display: 'grid', placeItems: 'center', fontSize: 10, fontWeight: 700,
+                  display: 'grid', placeItems: 'center', fontSize: 12, fontWeight: 700,
                   background: s.done ? 'var(--db-accent)' : 'transparent', color: '#fff',
                   border: s.done ? 'none' : '1.5px solid var(--db-border)' }}>{s.done ? '✓' : ''}</span>
                 {s.label}
@@ -304,7 +304,7 @@ function CallHandlingPage() {
           </div>
         )}
         {actWarn && (
-          <div style={{ marginTop: 12, fontSize: 12.5, color: 'var(--db-warn-text)',
+          <div style={{ marginTop: 12, fontSize: 13, color: 'var(--db-warn-text)',
             background: 'var(--db-warn-bg)', borderRadius: 'var(--db-r-sm)', padding: '8px 11px' }}>{actWarn}</div>
         )}
       </div>
@@ -324,7 +324,7 @@ function CallHandlingPage() {
             <div key={d.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
               padding: '11px 0', borderTop: i === 0 ? 'none' : '1px solid var(--db-border-lt)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flexWrap: 'wrap' }}>
-                <span style={{ fontFamily: numFont, fontSize: 13.5, color: 'var(--db-text)', whiteSpace: 'nowrap' }}>{d.number_masked}</span>
+                <span style={{ fontFamily: numFont, fontSize: 14, color: 'var(--db-text)', whiteSpace: 'nowrap' }}>{d.number_masked}</span>
                 {d.label && <span style={{ fontSize: 13, color: 'var(--db-muted)' }}>{d.label}</span>}
                 {d.type === 'urgent' && <span className="db-badge db-badge--warn">Urgent</span>}
                 {d.id === profile.default_destination_id && <span className="db-badge db-badge--success">Default</span>}

@@ -39,12 +39,12 @@ const COURIER: VerticalContent = {
   solutionHeading: 'An intake line that never gives a busy signal.',
   solutionSub: 'It answers in a clear, natural voice, captures the pickup and drop-off addresses, timing, and package details, and sends a clean order straight to dispatch — 24/7, even when every line is tied up.',
   features: [
-    { icon: '📦', title: 'Captures pickup & drop-off', body: 'Both addresses, contact names, and timing — everything dispatch needs to assign the job.' },
-    { icon: '⚖️', title: 'Takes the package details', body: 'Size, weight, and any special handling, so the right vehicle and driver get assigned.' },
-    { icon: '⚡', title: 'Handles overflow instantly', body: 'When dispatch is busy or the line is tied up, it picks up so no order ever hits a busy signal.' },
-    { icon: '💬', title: 'Answers common questions', body: '“Do you deliver to my area?” “How fast is same-day?” “What are your rates?” — answered from your site.' },
-    { icon: '🌙', title: 'Runs around the clock', body: 'Late-night and early-morning order calls get captured while your team is off the phones.' },
-    { icon: '✉️', title: 'Sends orders to dispatch', body: 'Every call arrives as a clean, structured order by text and email so nothing is lost in the rush.' },
+    { icon: 'package', title: 'Captures pickup & drop-off', body: 'Both addresses, contact names, and timing — everything dispatch needs to assign the job.' },
+    { icon: 'scale', title: 'Takes the package details', body: 'Size, weight, and any special handling, so the right vehicle and driver get assigned.' },
+    { icon: 'bolt', title: 'Handles overflow instantly', body: 'When dispatch is busy or the line is tied up, it picks up so no order ever hits a busy signal.' },
+    { icon: 'message', title: 'Answers common questions', body: '“Do you deliver to my area?” “How fast is same-day?” “What are your rates?” — answered from your site.' },
+    { icon: 'moon', title: 'Runs around the clock', body: 'Late-night and early-morning order calls get captured while your team is off the phones.' },
+    { icon: 'mail', title: 'Sends orders to dispatch', body: 'Every call arrives as a clean, structured order by text and email so nothing is lost in the rush.' },
   ],
 
   setup: {

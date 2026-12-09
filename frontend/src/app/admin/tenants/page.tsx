@@ -164,7 +164,7 @@ export default function TenantsPage() {
           </button>
         ) : (
           <>
-            <span style={{ fontSize: 12.5, color: 'var(--db-text-2)' }}>
+            <span style={{ fontSize: 13, color: 'var(--db-text-2)' }}>
               Re-pushes tool URLs + server secret for every tenant. One Vapi call each, so it
               takes a while. Safe to repeat.
             </span>
@@ -176,7 +176,7 @@ export default function TenantsPage() {
             </button>
           </>
         )}
-        {rebuildMsg && <span style={{ fontSize: 12.5, color: 'var(--db-text-2)' }}>{rebuildMsg}</span>}
+        {rebuildMsg && <span style={{ fontSize: 13, color: 'var(--db-text-2)' }}>{rebuildMsg}</span>}
       </div>
 
       <div className="adm-section" style={{ padding: 0 }}>

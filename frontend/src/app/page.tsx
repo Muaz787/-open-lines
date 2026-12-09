@@ -189,7 +189,7 @@ export default function Home() {
   }, [])
 
   const RealtorRows = [
-    { init: 'JD', name: 'John Doe · +1 (555) 019‑2847',      desc: 'Asking about 42 Harbour Blvd. Budget $1.2M. Pre-approved.', tag: 'hot',  label: '🔥 Hot Lead' },
+    { init: 'JD', name: 'John Doe · +1 (555) 019‑2847',      desc: 'Asking about 42 Harbour Blvd. Budget $1.2M. Pre-approved.', tag: 'hot',  label: 'Hot lead' },
     { init: 'MR', name: 'Maria Rodriguez · +1 (555) 034‑1190', desc: 'First-time buyer. 3BR in Eastside. Budget $750K.',           tag: 'warm', label: 'Warm' },
     { init: 'TC', name: 'Thomas Clark · +1 (555) 088‑7312',   desc: 'Seller inquiry. 5BR property. Wants valuation call-back.',   tag: 'ok',   label: 'Seller' },
   ]
@@ -413,7 +413,7 @@ export default function Home() {
                   <span className="wp-ts">Example</span>
                 </div>
                 <div className="wp-msg">
-                  📞 <span className="hi">New Lead: Sample Caller</span><br />
+                  <span className="hi">New lead: Sample Caller</span><br />
                   Intent: <span className="hi">Buying · Urgency: High</span><br />
                   Property: 123 Sample St · Pre-approved ✓<br />
                   <span style={{ color: 'var(--text-3)' }}>→ Suggested: Call back within 2 hrs</span>

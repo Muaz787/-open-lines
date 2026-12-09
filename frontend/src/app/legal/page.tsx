@@ -39,12 +39,12 @@ const LEGAL: VerticalContent = {
   solutionHeading: 'Intake handled like a trained legal receptionist.',
   solutionSub: 'It answers in a professional, natural voice, captures the caller’s matter and contact details, screens the type of case, and books the consultation — 24/7. It stays strictly to intake and scheduling and never offers legal advice.',
   features: [
-    { icon: '📋', title: 'Runs new-client intake', body: 'Captures name, contact details, the nature of the matter, and key dates — structured and ready in your inbox.' },
-    { icon: '⚖️', title: 'Screens the matter type', body: 'Identifies the practice area (family, real estate, personal injury, business) so the right person follows up.' },
-    { icon: '📅', title: 'Books consultations', body: 'Schedules intro calls and consultations into your Google or Outlook calendar with real availability.' },
-    { icon: '🚨', title: 'Flags urgent matters', body: 'Time-sensitive matters get marked as urgent so you can call back before a deadline passes.' },
-    { icon: '💬', title: 'Answers common questions', body: '“Do you handle wills?” “Do you offer free consultations?” “Where are you located?” — answered from your own site.' },
-    { icon: '✉️', title: 'Summarizes every call', body: 'You get a clean, structured summary of each caller — matter, urgency, and suggested next step.' },
+    { icon: 'clipboard', title: 'Runs new-client intake', body: 'Captures name, contact details, the nature of the matter, and key dates — structured and ready in your inbox.' },
+    { icon: 'scale', title: 'Screens the matter type', body: 'Identifies the practice area (family, real estate, personal injury, business) so the right person follows up.' },
+    { icon: 'calendar', title: 'Books consultations', body: 'Schedules intro calls and consultations into your Google or Outlook calendar with real availability.' },
+    { icon: 'alert', title: 'Flags urgent matters', body: 'Time-sensitive matters get marked as urgent so you can call back before a deadline passes.' },
+    { icon: 'message', title: 'Answers common questions', body: '“Do you handle wills?” “Do you offer free consultations?” “Where are you located?” — answered from your own site.' },
+    { icon: 'mail', title: 'Summarizes every call', body: 'You get a clean, structured summary of each caller — matter, urgency, and suggested next step.' },
   ],
 
   setup: {

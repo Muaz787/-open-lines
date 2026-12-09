@@ -39,12 +39,12 @@ const REALTORS: VerticalContent = {
   solutionHeading: 'An AI inside sales agent that never misses a lead.',
   solutionSub: 'Open Lines picks up on the first ring, finds out what the caller needs, and gets the details to you and your CRM — day or night, showing or not.',
   features: [
-    { icon: '📞', title: 'Answers in one ring, 24/7', body: 'Every call is picked up instantly — even when you’re mid-showing or your line is busy.' },
-    { icon: '📲', title: 'Instant text confirmation', body: 'The AI answers, captures the lead, then texts the caller a confirmation in your name — so they know you’re on it and don’t call the next agent.' },
-    { icon: '🎯', title: 'Qualifies the lead', body: 'Buy or sell, timeline, budget, pre-approval status and target area — captured on the call.' },
-    { icon: '📅', title: 'Books showings & consults', body: 'Drops buyer and seller appointments straight into your Google or Outlook calendar.' },
-    { icon: '🔥', title: 'Routes hot leads to you', body: 'Serious, time-sensitive leads are flagged and pushed to your cell right away.' },
-    { icon: '🔗', title: 'Pushes leads to HubSpot', body: 'Every qualified lead lands in HubSpot automatically, plus an email and optional Slack alert — no manual entry.' },
+    { icon: 'phone', title: 'Answers in one ring, 24/7', body: 'Every call is picked up instantly — even when you’re mid-showing or your line is busy.' },
+    { icon: 'mobile', title: 'Instant text confirmation', body: 'The AI answers, captures the lead, then texts the caller a confirmation in your name — so they know you’re on it and don’t call the next agent.' },
+    { icon: 'target', title: 'Qualifies the lead', body: 'Buy or sell, timeline, budget, pre-approval status and target area — captured on the call.' },
+    { icon: 'calendar', title: 'Books showings & consults', body: 'Drops buyer and seller appointments straight into your Google or Outlook calendar.' },
+    { icon: 'flame', title: 'Routes hot leads to you', body: 'Serious, time-sensitive leads are flagged and pushed to your cell right away.' },
+    { icon: 'link', title: 'Pushes leads to HubSpot', body: 'Every qualified lead lands in HubSpot automatically, plus an email and optional Slack alert — no manual entry.' },
   ],
 
   setup: {

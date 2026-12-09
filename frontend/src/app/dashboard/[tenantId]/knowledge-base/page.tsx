@@ -439,7 +439,7 @@ function KnowledgeBasePage() {
                   <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--db-text)' }}>
                     {uploadLoading ? 'Uploading…' : 'Drop files or click to browse'}
                   </div>
-                  <div style={{ fontSize: 11, color: 'var(--db-muted)', marginTop: 4 }}>
+                  <div style={{ fontSize: 12, color: 'var(--db-muted)', marginTop: 4 }}>
                     PDF, Word, Excel, images, TXT, CSV · scanned files supported
                   </div>
                 </div>
@@ -448,7 +448,7 @@ function KnowledgeBasePage() {
                     {uploadResults.map((r, i) => (
                       <div key={i} style={{
                         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                        fontSize: 11, padding: '6px 10px', borderRadius: 6,
+                        fontSize: 12, padding: '6px 10px', borderRadius: 6,
                         background: r.status === 'ok' ? 'var(--db-accent-bg)' : 'var(--db-danger-bg)',
                         color: r.status === 'ok' ? 'var(--db-accent-text)' : 'var(--db-danger-text)',
                       }}>

@@ -634,7 +634,7 @@ function DashboardPage() {
                               <div className="transcript-empty">No call transcripts yet.</div>
                             ) : (
                               <div>
-                                <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--db-muted)', marginBottom: 10 }}>
+                                <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--db-muted)', marginBottom: 10 }}>
                                   Call History · {validCalls.length} {validCalls.length === 1 ? 'call' : 'calls'}
                                 </div>
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -702,7 +702,7 @@ function DashboardPage() {
                       <span className="db-section-name">Upcoming</span>
                     </div>
                     {calStatus?.connected && (
-                      <span style={{ fontSize: 11, color: 'var(--db-accent-text)', fontWeight: 500 }}>✓ Connected</span>
+                      <span style={{ fontSize: 12, color: 'var(--db-accent-text)', fontWeight: 500 }}>✓ Connected</span>
                     )}
                   </div>
 
@@ -741,13 +741,13 @@ function DashboardPage() {
                       {calStatus?.connected && (
                         <div style={{ padding: '8px 14px', borderTop: '1px solid var(--db-border-lt)', display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                            <span style={{ fontSize: 11, color: 'var(--db-muted)' }}>Duration:</span>
+                            <span style={{ fontSize: 12, color: 'var(--db-muted)' }}>Duration:</span>
                             <select
                               className="db-select"
                               value={calStatus.appointment_duration_minutes}
                               onChange={e => saveDuration(Number(e.target.value))}
                               disabled={durSaving}
-                              style={{ fontSize: 11, padding: '3px 6px' }}
+                              style={{ fontSize: 12, padding: '3px 6px' }}
                             >
                               {DURATION_OPTIONS.map(d => <option key={d} value={d}>{d} min</option>)}
                             </select>
@@ -755,7 +755,7 @@ function DashboardPage() {
                           <button
                             onClick={disconnectCalendar}
                             disabled={calDisconnecting}
-                            style={{ fontSize: 11, color: 'var(--db-faint)', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', marginLeft: 'auto', fontFamily: 'var(--font-dm), sans-serif' }}
+                            style={{ fontSize: 12, color: 'var(--db-faint)', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', marginLeft: 'auto', fontFamily: 'var(--font-dm), sans-serif' }}
                           >
                             {calDisconnecting ? 'Disconnecting…' : 'Disconnect'}
                           </button>

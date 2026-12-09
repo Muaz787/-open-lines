@@ -65,7 +65,7 @@ function StatusBadge({ status }: { status: string }) {
   return (
     <span style={{
       display: 'inline-block', padding: '2px 8px', borderRadius: 20,
-      background: s.bg, color: s.color, fontSize: 11, fontWeight: 600,
+      background: s.bg, color: s.color, fontSize: 12, fontWeight: 600,
     }}>
       {s.label}
     </span>
@@ -388,7 +388,7 @@ export default function PaymentsPage() {
             <div style={{ padding: '16px 18px', borderBottom: '1px solid var(--db-border-lt)', display: 'flex', alignItems: 'flex-start', gap: 14 }}>
               <div style={{ flexShrink: 0, marginTop: 2 }}><StripeIcon /></div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--db-text)', marginBottom: 4 }}>Stripe Connect</div>
+                <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--db-text)', marginBottom: 4 }}>Stripe Connect</div>
                 <div style={{ fontSize: 13, color: 'var(--db-muted)', lineHeight: 1.6 }}>
                   Connect your Stripe account so deposit payments go directly to your bank. Takes ~5 minutes.
                 </div>
@@ -402,7 +402,7 @@ export default function PaymentsPage() {
                       <span style={{ fontSize: 13, color: 'var(--db-accent-text)' }}>✓</span>
                       <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--db-accent-text)' }}>Connected</span>
                     </div>
-                    <div style={{ fontSize: 11, color: 'var(--db-faint)', marginTop: 2 }}>Charges enabled — deposits will go to your bank</div>
+                    <div style={{ fontSize: 12, color: 'var(--db-faint)', marginTop: 2 }}>Charges enabled — deposits will go to your bank</div>
                   </div>
                   <button className="db-btn db-btn--ghost db-btn--sm" onClick={handleDisconnect} disabled={disconnecting || !isEligible}>
                     {disconnecting ? 'Disconnecting…' : 'Disconnect'}
@@ -428,7 +428,7 @@ export default function PaymentsPage() {
             <div style={{ padding: '16px 18px', borderBottom: '1px solid var(--db-border-lt)', display: 'flex', alignItems: 'flex-start', gap: 14 }}>
               <div style={{ flexShrink: 0, marginTop: 2 }}><SquareIcon /></div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--db-text)', marginBottom: 4 }}>Square Connect</div>
+                <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--db-text)', marginBottom: 4 }}>Square Connect</div>
                 <div style={{ fontSize: 13, color: 'var(--db-muted)', lineHeight: 1.6 }}>
                   Connect your Square account as an alternative payment provider for deposit collection.
                 </div>
@@ -442,7 +442,7 @@ export default function PaymentsPage() {
                       <span style={{ fontSize: 13, color: 'var(--db-accent-text)' }}>✓</span>
                       <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--db-accent-text)' }}>Connected</span>
                     </div>
-                    <div style={{ fontSize: 11, color: 'var(--db-faint)', marginTop: 2 }}>
+                    <div style={{ fontSize: 12, color: 'var(--db-faint)', marginTop: 2 }}>
                       {squareStatus.merchant_id ? `Merchant ${squareStatus.merchant_id.slice(0, 14)}…` : 'Square account linked'}
                       {squareStatus.currency ? ` · ${squareStatus.currency}` : ''}
                     </div>
@@ -462,7 +462,7 @@ export default function PaymentsPage() {
           {/* Deposit settings */}
           <div className="db-card db-form-wide" style={{ overflow: 'hidden', opacity: isEligible ? 1 : 0.5, pointerEvents: isEligible ? 'auto' : 'none' }}>
             <div style={{ padding: '14px 18px', borderBottom: '1px solid var(--db-border-lt)' }}>
-              <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--db-text)' }}>Deposit settings</div>
+              <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--db-text)' }}>Deposit settings</div>
               <div style={{ fontSize: 13, color: 'var(--db-muted)', marginTop: 2 }}>
                 Configure how your AI collects deposits during the booking call.
               </div>
@@ -717,7 +717,7 @@ export default function PaymentsPage() {
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10, marginBottom: 6 }}>
                         <div>
                           <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--db-text)' }}>{p.caller_name || '—'}</div>
-                          {p.caller_phone && <div style={{ fontSize: 11, color: 'var(--db-faint)', marginTop: 2 }}>{p.caller_phone}</div>}
+                          {p.caller_phone && <div style={{ fontSize: 12, color: 'var(--db-faint)', marginTop: 2 }}>{p.caller_phone}</div>}
                         </div>
                         <StatusBadge status={p.status} />
                       </div>
@@ -725,7 +725,7 @@ export default function PaymentsPage() {
                         <div style={{ fontSize: 12, color: 'var(--db-text-2)' }}>{p.service || '—'}</div>
                         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
                           <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--db-text)' }}>${(p.amount_cents / 100).toFixed(2)}</span>
-                          <span style={{ fontSize: 11, color: 'var(--db-muted)' }}>{new Date(p.created_at).toLocaleDateString()}</span>
+                          <span style={{ fontSize: 12, color: 'var(--db-muted)' }}>{new Date(p.created_at).toLocaleDateString()}</span>
                         </div>
                       </div>
                     </div>
@@ -738,7 +738,7 @@ export default function PaymentsPage() {
                     <thead>
                       <tr style={{ borderBottom: '1px solid var(--db-border-lt)' }}>
                         {['Status', 'Date', 'Customer', 'Service', 'Amount'].map(h => (
-                          <th key={h} style={{ padding: '10px 14px', textAlign: 'left', fontSize: 11, fontWeight: 600, color: 'var(--db-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>{h}</th>
+                          <th key={h} style={{ padding: '10px 14px', textAlign: 'left', fontSize: 12, fontWeight: 600, color: 'var(--db-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>{h}</th>
                         ))}
                       </tr>
                     </thead>
@@ -751,7 +751,7 @@ export default function PaymentsPage() {
                           </td>
                           <td style={{ padding: '12px 14px' }}>
                             <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--db-text)' }}>{p.caller_name || '—'}</div>
-                            {p.caller_phone && <div style={{ fontSize: 11, color: 'var(--db-faint)' }}>{p.caller_phone}</div>}
+                            {p.caller_phone && <div style={{ fontSize: 12, color: 'var(--db-faint)' }}>{p.caller_phone}</div>}
                           </td>
                           <td style={{ padding: '12px 14px', fontSize: 13, color: 'var(--db-text-2)' }}>{p.service || '—'}</td>
                           <td style={{ padding: '12px 14px', fontSize: 13, fontWeight: 600, color: 'var(--db-text)', whiteSpace: 'nowrap' }}>

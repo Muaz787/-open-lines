@@ -23,42 +23,32 @@ export default function PricingCards() {
     })
   }, [])
 
-  // Each card tracks its own monthly/annual choice
-  const [intervals, setIntervals] = useState<Record<string, Interval>>({})
-  const iv = (name: string): Interval => intervals[name] ?? 'month'
-  const setIv = (name: string, v: Interval) =>
-    setIntervals(prev => ({ ...prev, [name]: v }))
+  // One billing choice for the whole table
+  const [interval, setBillingInterval] = useState<Interval>('month')
+  const annual = interval === 'year'
 
   return (
     <div className="pricing-cards-wrap">
+      <div className="pp-toggle-row">
+        <div className="pp-toggle" role="group" aria-label="Billing period">
+          <button type="button" aria-pressed={!annual} className={!annual ? 'on' : ''} onClick={() => setBillingInterval('month')}>
+            Monthly
+          </button>
+          <button type="button" aria-pressed={annual} className={annual ? 'on' : ''} onClick={() => setBillingInterval('year')}>
+            Annual · 2 months free
+          </button>
+        </div>
+      </div>
       <div className="pp-grid">
         {PLANS.map(plan => {
-          const annual = iv(plan.name) === 'year'
           const monthlyEquiv = Math.round(plan.priceYear / 12)
           return (
             <div key={plan.name} className={`pp-card${plan.popular ? ' pp-popular' : ''}`}>
-              <div className="pp-accent" style={{ background: plan.accent }} />
-              {plan.popular && <div className="pp-badge">Most Popular</div>}
+              {plan.popular && <div className="pp-badge">Recommended</div>}
 
               <div className="pp-body">
                 <div className="pp-name-row">
                   <span className="pp-name">{plan.name}</span>
-                  <div className="pp-toggle" role="group" aria-label={`${plan.name} billing period`}>
-                    <button
-                      type="button"
-                      className={!annual ? 'on' : ''}
-                      onClick={() => setIv(plan.name, 'month')}
-                    >
-                      Monthly
-                    </button>
-                    <button
-                      type="button"
-                      className={annual ? 'on' : ''}
-                      onClick={() => setIv(plan.name, 'year')}
-                    >
-                      Annual
-                    </button>
-                  </div>
                 </div>
 
                 <div className="pp-price">
@@ -68,7 +58,7 @@ export default function PricingCards() {
 
                 {annual && (
                   <div className="pp-price-sub">
-                    ${plan.priceYear.toLocaleString()} billed yearly · <span className="pp-save">2 months free</span>
+                    ${plan.priceYear.toLocaleString()} billed yearly
                   </div>
                 )}
 
@@ -80,7 +70,7 @@ export default function PricingCards() {
                   onClick={() => trackEvent('get_started_clicked', {
                     location: 'pricing',
                     plan: plan.name.toLowerCase(),
-                    interval: iv(plan.name),
+                    interval,
                   })}
                 >
                   <button className={`pp-cta${plan.popular ? ' pp-cta-popular' : ''}`}>

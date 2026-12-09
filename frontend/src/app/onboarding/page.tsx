@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
+import { CircleCheck, File, FileSpreadsheet, FileText, FlaskConical, LoaderCircle, Paperclip } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import MicButton from '@/app/components/MicButton'
 import { trackEvent, trackOaiEvent, identifyUser, getFirstTouch } from '@/lib/analytics'
@@ -136,12 +137,11 @@ function detectCountry(): string {
   return 'CA'
 }
 
-function fileIcon(name: string): string {
+function fileIcon(name: string) {
   const ext = name.split('.').pop()?.toLowerCase() ?? ''
-  if (ext === 'pdf')  return '📄'
-  if (['docx', 'doc'].includes(ext)) return '📝'
-  if (['xlsx', 'xls'].includes(ext)) return '📊'
-  return '📃'
+  const Icon = ['xlsx', 'xls'].includes(ext) ? FileSpreadsheet
+    : ['pdf', 'docx', 'doc'].includes(ext) ? FileText : File
+  return <Icon size={16} strokeWidth={1.7} aria-hidden="true" />
 }
 
 function formatBytes(bytes: number): string {
@@ -756,7 +756,7 @@ export default function OnboardingPage() {
               <div style={{ fontSize: 28, marginBottom: 16 }}>
                 <motion.span animate={{ rotate: 360 }}
                   transition={{ duration: 1.2, repeat: Infinity, ease: 'linear' }}
-                  style={{ display: 'inline-block' }}>⚙</motion.span>
+                  style={{ display: 'inline-flex' }}><LoaderCircle size={16} strokeWidth={2} aria-hidden="true" /></motion.span>
               </div>
               <div className="ob-title" style={{ fontFamily: 'var(--font-syne), sans-serif', fontSize: 20, marginBottom: 20 }}>
                 Training your AI receptionist…
@@ -951,7 +951,7 @@ export default function OnboardingPage() {
                   onDrop={handleDrop}
                   onClick={() => fileInputRef.current?.click()}
                 >
-                  <div className="upload-zone-icon">📎</div>
+                  <div className="upload-zone-icon"><Paperclip size={22} strokeWidth={1.6} aria-hidden="true" /></div>
                   <div className="upload-zone-text">Drop files here or click to browse</div>
                   <div className="upload-zone-hint">PDF · Word · Excel · Images · Text — scanned files OK</div>
                 </div>
@@ -1234,7 +1234,7 @@ export default function OnboardingPage() {
               <div style={{ fontSize: 32, marginBottom: 20 }}>
                 <motion.span animate={{ rotate: 360 }}
                   transition={{ duration: 1.2, repeat: Infinity, ease: 'linear' }}
-                  style={{ display: 'inline-block' }}>⚙</motion.span>
+                  style={{ display: 'inline-flex' }}><LoaderCircle size={16} strokeWidth={2} aria-hidden="true" /></motion.span>
               </div>
               <div className="progress-step">
                 <AnimatePresence mode="wait">
@@ -1377,7 +1377,7 @@ export default function OnboardingPage() {
             <motion.div key="ready-permanent" className="success-wrap"
               initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4 }}>
-              <div style={{ fontSize: 36, marginBottom: 8 }}>✅</div>
+              <div style={{ marginBottom: 10, display: 'flex', justifyContent: 'center' }}><CircleCheck size={36} strokeWidth={1.5} aria-hidden="true" style={{ color: 'var(--accent-text)' }} /></div>
               <div className="success-msg" style={{ fontFamily: 'var(--font-syne), sans-serif' }}>
                 Your AI receptionist is ready
               </div>
@@ -1412,7 +1412,7 @@ export default function OnboardingPage() {
             <motion.div key="ready-temporary" className="success-wrap"
               initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4 }}>
-              <div style={{ fontSize: 36, marginBottom: 8 }}>🧪</div>
+              <div style={{ marginBottom: 10, display: 'flex', justifyContent: 'center' }}><FlaskConical size={36} strokeWidth={1.5} aria-hidden="true" style={{ color: 'var(--accent-text)' }} /></div>
               <div className="success-msg" style={{ fontFamily: 'var(--font-syne), sans-serif' }}>
                 Your test line is ready
               </div>
@@ -1475,7 +1475,7 @@ export default function OnboardingPage() {
             <motion.div key="done" className="success-wrap"
               initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4 }}>
-              <div style={{ fontSize: 36, marginBottom: 8 }}>🎉</div>
+              <div style={{ marginBottom: 10, display: 'flex', justifyContent: 'center' }}><CircleCheck size={36} strokeWidth={1.5} aria-hidden="true" style={{ color: 'var(--accent-text)' }} /></div>
               <div className="success-msg" style={{ fontFamily: 'var(--font-syne), sans-serif' }}>
                 Your AI receptionist is ready
               </div>
@@ -1522,7 +1522,7 @@ export default function OnboardingPage() {
                 onClick={() => trackEvent('first_test_call_started', { method: 'tel', tenant_id: result.tenant_id })}
                 style={{ textDecoration: 'none', display: 'block' }}>
                 <button className="btn-submit" style={{ width: '100%', margin: '6px 0' }}>
-                  📞 Call My AI Now
+                  Call my AI now
                 </button>
               </a>
 
@@ -1537,7 +1537,7 @@ export default function OnboardingPage() {
                   border: '1px solid var(--border)', background: 'var(--bg-2, #fff)',
                 }}>
                   <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 3 }}>
-                    📅 One more step: connect your calendar
+                    One more step: connect your calendar
                   </div>
                   <div style={{ fontSize: 12.5, color: 'var(--text-2)', lineHeight: 1.5, marginBottom: 10 }}>
                     So your AI can book appointments in real time. Until it&rsquo;s connected, it takes the

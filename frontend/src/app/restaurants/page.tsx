@@ -39,12 +39,12 @@ const RESTAURANTS: VerticalContent = {
   solutionHeading: 'A host for the phone, so your team stays on the floor.',
   solutionSub: 'It answers in a warm, natural voice, takes reservations, answers the questions callers ask on repeat, and captures large-party and catering enquiries — 24/7, even mid-service.',
   features: [
-    { icon: '📅', title: 'Takes reservations', body: 'Captures date, party size, and name, and books the reservation — or drops it into your calendar for the front of house.' },
-    { icon: '💬', title: 'Answers the FAQs', body: '“What are your hours?” “Do you have vegan options?” “Is there parking?” — answered instantly from your own site.' },
-    { icon: '🎉', title: 'Captures large parties & events', body: 'Group dinners, private events, and catering enquiries are captured cleanly and sent straight to you.' },
-    { icon: '🌙', title: 'Answers after close', body: 'People plan dinner late at night. The AI books the reservation while your lights are off.' },
-    { icon: '📞', title: 'Handles the overflow', body: 'When every line is busy mid-rush, it picks up the calls your team simply can’t.' },
-    { icon: '✉️', title: 'Sends you every enquiry', body: 'Reservations and event enquiries arrive as a clean summary so nothing gets missed in the weeds.' },
+    { icon: 'calendar', title: 'Takes reservations', body: 'Captures date, party size, and name, and books the reservation — or drops it into your calendar for the front of house.' },
+    { icon: 'message', title: 'Answers the FAQs', body: '“What are your hours?” “Do you have vegan options?” “Is there parking?” — answered instantly from your own site.' },
+    { icon: 'party', title: 'Captures large parties & events', body: 'Group dinners, private events, and catering enquiries are captured cleanly and sent straight to you.' },
+    { icon: 'moon', title: 'Answers after close', body: 'People plan dinner late at night. The AI books the reservation while your lights are off.' },
+    { icon: 'phone', title: 'Handles the overflow', body: 'When every line is busy mid-rush, it picks up the calls your team simply can’t.' },
+    { icon: 'mail', title: 'Sends you every enquiry', body: 'Reservations and event enquiries arrive as a clean summary so nothing gets missed in the weeds.' },
   ],
 
   setup: {

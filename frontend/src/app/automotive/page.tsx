@@ -39,12 +39,12 @@ const AUTOMOTIVE: VerticalContent = {
   solutionHeading: 'A service advisor for the phone that never leaves the desk.',
   solutionSub: 'It answers in a friendly, natural voice, routes the caller to the right department, captures the vehicle and the issue, and books the appointment — 24/7, even when every bay is full.',
   features: [
-    { icon: '🔀', title: 'Routes sales, service & collision', body: 'Figures out what the caller needs and captures it for the right department — no more tangled lines.' },
-    { icon: '🚗', title: 'Captures the vehicle', body: 'Year, make, model, and the problem — so your advisor has the full picture before the car arrives.' },
-    { icon: '📅', title: 'Books the appointment', body: 'Drops service and estimate appointments straight into your Google or Outlook calendar with real availability.' },
-    { icon: '💬', title: 'Answers common questions', body: '“Do you do diagnostics?” “Are you open Saturday?” “Do you offer loaners?” — answered from your site.' },
-    { icon: '🌙', title: 'Catches after-hours calls', body: 'The evening and weekend calls you’re missing today become booked appointments for the week ahead.' },
-    { icon: '✉️', title: 'Summarizes every call', body: 'A clean summary of each caller — vehicle, issue, department, and next step — lands in your inbox.' },
+    { icon: 'route', title: 'Routes sales, service & collision', body: 'Figures out what the caller needs and captures it for the right department — no more tangled lines.' },
+    { icon: 'car', title: 'Captures the vehicle', body: 'Year, make, model, and the problem — so your advisor has the full picture before the car arrives.' },
+    { icon: 'calendar', title: 'Books the appointment', body: 'Drops service and estimate appointments straight into your Google or Outlook calendar with real availability.' },
+    { icon: 'message', title: 'Answers common questions', body: '“Do you do diagnostics?” “Are you open Saturday?” “Do you offer loaners?” — answered from your site.' },
+    { icon: 'moon', title: 'Catches after-hours calls', body: 'The evening and weekend calls you’re missing today become booked appointments for the week ahead.' },
+    { icon: 'mail', title: 'Summarizes every call', body: 'A clean summary of each caller — vehicle, issue, department, and next step — lands in your inbox.' },
   ],
 
   setup: {

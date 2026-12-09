@@ -142,7 +142,7 @@ export default function SquareAppointmentsCard({ tenantId }: { tenantId: string 
             onClick={connect} disabled={busy}>
             {busy ? 'Opening Square…' : 'Connect Square'}
           </button>
-          <div style={{ fontSize: 11, color: 'var(--db-muted)', marginTop: 8, lineHeight: 1.5 }}>
+          <div style={{ fontSize: 12, color: 'var(--db-muted)', marginTop: 8, lineHeight: 1.5 }}>
             One Square connection powers scheduling and (optionally) deposits. Connecting here won&apos;t
             turn on deposit collection — that stays a separate choice.
           </div>
@@ -211,7 +211,7 @@ export default function SquareAppointmentsCard({ tenantId }: { tenantId: string 
               {busy ? 'Working…' : 'Resync'}
             </button>
             {status.synced_at && (
-              <span style={{ fontSize: 11, color: 'var(--db-faint)' }}>
+              <span style={{ fontSize: 12, color: 'var(--db-faint)' }}>
                 Last synced {new Date(status.synced_at).toLocaleString()}
               </span>
             )}

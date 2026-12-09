@@ -149,7 +149,7 @@ function ConfirmModal({
       >
         {/* Header */}
         <div style={{ marginBottom: 20 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--db-muted)', marginBottom: 6 }}>
+          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--db-muted)', marginBottom: 6 }}>
             {actionLabel} plan
           </div>
           <div style={{ fontSize: 22, fontWeight: 700, color: 'var(--db-text)', fontFamily: 'var(--font-syne), sans-serif', letterSpacing: '-0.02em' }}>
@@ -168,13 +168,13 @@ function ConfirmModal({
             display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: 10,
           }}>
             <div>
-              <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: '0.07em', textTransform: 'uppercase', color: 'var(--db-muted)', marginBottom: 4 }}>Current</div>
+              <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.07em', textTransform: 'uppercase', color: 'var(--db-muted)', marginBottom: 4 }}>Current</div>
               <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--db-text)' }}>{currentPlan.label}</div>
               <div style={{ fontSize: 12, color: 'var(--db-muted)' }}>{currentPlan.price}/mo</div>
             </div>
             <div style={{ fontSize: 16, color: 'var(--db-muted)' }}>→</div>
             <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: '0.07em', textTransform: 'uppercase', color: upgrade ? 'var(--db-accent-text)' : 'var(--db-muted)', marginBottom: 4 }}>New</div>
+              <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.07em', textTransform: 'uppercase', color: upgrade ? 'var(--db-accent-text)' : 'var(--db-muted)', marginBottom: 4 }}>New</div>
               <div style={{ fontSize: 14, fontWeight: 700, color: upgrade ? 'var(--db-accent-text)' : 'var(--db-text)' }}>{newPlan.label}</div>
               <div style={{ fontSize: 12, color: 'var(--db-muted)' }}>{newPlan.price}/mo</div>
             </div>
@@ -568,7 +568,7 @@ function SubscriptionPage() {
               }}
             >
               <div style={{ padding: '20px 24px 4px' }}>
-                <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--db-text)' }}>Add your billing address</div>
+                <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--db-text)' }}>Add your billing address</div>
                 <p style={{ fontSize: 13, color: 'var(--db-muted)', margin: '6px 0 0' }}>
                   We need this to calculate sales tax (GST/HST) before changing your plan.
                 </p>
@@ -603,7 +603,7 @@ function SubscriptionPage() {
         {subDetails?.has_subscription && subDetails.status !== 'canceled' ? (
           <div className="db-card" style={{ overflow: 'hidden', marginBottom: 32 }}>
             <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--db-border)', display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--db-text)' }}>
+              <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--db-text)' }}>
                 {currentPlan?.label ?? subDetails.plan} Plan
               </span>
               {!isCanceling && subDetails.status === 'active' && (
@@ -615,7 +615,7 @@ function SubscriptionPage() {
               {subDetails.status === 'past_due' && (
                 <span className="db-badge db-badge--danger">Past due</span>
               )}
-              <span style={{ marginLeft: 'auto', fontSize: 11, color: 'var(--db-muted)' }}>
+              <span style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--db-muted)' }}>
                 Billed {subDetails.interval === 'year' ? 'annually' : 'monthly'}
               </span>
             </div>
@@ -624,7 +624,7 @@ function SubscriptionPage() {
               {/* Billing dates */}
               {subDetails.current_period_end && (
                 <div>
-                  <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--db-muted)', marginBottom: 4 }}>
+                  <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--db-muted)', marginBottom: 4 }}>
                     {isCanceling ? 'Cancels on' : 'Next billing date'}
                   </div>
                   <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--db-text)' }}>{fmtDate(subDetails.current_period_end)}</div>
@@ -633,21 +633,21 @@ function SubscriptionPage() {
               {/* Next invoice */}
               {subDetails.next_invoice_amount != null && !isCanceling && (
                 <div>
-                  <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--db-muted)', marginBottom: 4 }}>Next charge</div>
+                  <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--db-muted)', marginBottom: 4 }}>Next charge</div>
                   <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--db-text)' }}>{fmtAmount(subDetails.next_invoice_amount)}</div>
                 </div>
               )}
               {/* Payment method */}
               {subDetails.payment_method && (
                 <div>
-                  <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--db-muted)', marginBottom: 4 }}>Payment method</div>
+                  <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--db-muted)', marginBottom: 4 }}>Payment method</div>
                   <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--db-text)' }}>
                     ••••{subDetails.payment_method.last4}
                     <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--db-muted)', marginLeft: 6 }}>
                       {cardBrand(subDetails.payment_method.brand)}
                     </span>
                   </div>
-                  <div style={{ fontSize: 11, color: 'var(--db-muted)' }}>
+                  <div style={{ fontSize: 12, color: 'var(--db-muted)' }}>
                     exp {subDetails.payment_method.exp_month}/{subDetails.payment_method.exp_year}
                   </div>
                 </div>
@@ -708,7 +708,7 @@ function SubscriptionPage() {
                 <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--db-border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--db-text)' }}>Upgrade to {upgradePayment.plan.label}</span>
                   <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--db-accent-text)' }}>
-                    {upgradePayment.plan.price}<span style={{ fontSize: 11, fontWeight: 500, color: 'var(--db-muted)' }}>/mo</span>
+                    {upgradePayment.plan.price}<span style={{ fontSize: 12, fontWeight: 500, color: 'var(--db-muted)' }}>/mo</span>
                   </span>
                 </div>
                 <UpgradePaymentForm
@@ -769,7 +769,7 @@ function SubscriptionPage() {
                   </span>
                   <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--db-accent-text)' }}>
                     {billingInterval === 'year' ? payingPlan.priceYear : payingPlan.price}
-                    <span style={{ fontSize: 11, fontWeight: 500, color: 'var(--db-muted)' }}>{billingInterval === 'year' ? '/yr' : '/mo'}</span>
+                    <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--db-muted)' }}>{billingInterval === 'year' ? '/yr' : '/mo'}</span>
                   </span>
                 </div>
                 <PaymentForm
@@ -830,7 +830,7 @@ function SubscriptionPage() {
                       }}
                     >
                       {iv === 'month' ? 'Monthly' : 'Annual'}
-                      {iv === 'year' && <span style={{ marginLeft: 5, fontSize: 10, color: 'var(--db-accent-text)' }}>2 months free</span>}
+                      {iv === 'year' && <span style={{ marginLeft: 5, fontSize: 12, color: 'var(--db-accent-text)' }}>2 months free</span>}
                     </button>
                   ))}
                 </div>
@@ -857,19 +857,19 @@ function SubscriptionPage() {
                   >
                     <div style={{ fontSize: 14, fontWeight: 700, color: isCurrent ? 'var(--db-accent-text)' : 'var(--db-text)', marginBottom: 2, display: 'flex', alignItems: 'center', gap: 6 }}>
                       {plan.label}
-                      {isCurrent && <span style={{ fontSize: 10 }}>✓</span>}
+                      {isCurrent && <span style={{ fontSize: 12 }}>✓</span>}
                     </div>
-                    <div style={{ fontSize: 19, fontWeight: 700, color: isCurrent ? 'var(--db-accent-text)' : 'var(--db-text)', fontFamily: 'var(--font-syne), sans-serif', marginBottom: 2 }}>
+                    <div style={{ fontSize: 20, fontWeight: 700, color: isCurrent ? 'var(--db-accent-text)' : 'var(--db-text)', fontFamily: 'var(--font-syne), sans-serif', marginBottom: 2 }}>
                       {annual ? plan.priceYear : plan.price}
                       <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--db-muted)' }}>{annual ? '/yr' : '/mo'}</span>
                     </div>
                     {annual && (
-                      <div style={{ fontSize: 11, color: 'var(--db-accent-text)', fontWeight: 600, marginBottom: 4 }}>Save {plan.saveYear}/yr</div>
+                      <div style={{ fontSize: 12, color: 'var(--db-accent-text)', fontWeight: 600, marginBottom: 4 }}>Save {plan.saveYear}/yr</div>
                     )}
                     <div style={{ fontSize: 12, color: 'var(--db-muted)', marginBottom: 10 }}>{plan.minutes}</div>
                     {plan.features.map(f => (
                       <div key={f} style={{ fontSize: 12, color: 'var(--db-text-2)', marginBottom: 4, display: 'flex', alignItems: 'flex-start', gap: 6, lineHeight: 1.4 }}>
-                        <span style={{ color: 'var(--db-accent-text)', fontSize: 10, marginTop: 3, flexShrink: 0 }}>✓</span>
+                        <span style={{ color: 'var(--db-accent-text)', fontSize: 12, marginTop: 3, flexShrink: 0 }}>✓</span>
                         <span>{f}</span>
                       </div>
                     ))}

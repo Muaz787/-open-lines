@@ -39,12 +39,12 @@ const CONTRACTORS: VerticalContent = {
   solutionHeading: 'A project intake line that qualifies before you drive out.',
   solutionSub: 'It answers in a professional, natural voice, captures the scope, timeline and budget, screens whether it’s a fit, and books the site visit or estimate — 24/7, so no lead sits in voicemail.',
   features: [
-    { icon: '📐', title: 'Qualifies the project', body: 'Captures scope, timeline, and budget range up front so you know it’s worth the drive before you book it.' },
-    { icon: '📅', title: 'Books site visits & estimates', body: 'Drops the appointment straight into your Google or Outlook calendar with your real availability.' },
-    { icon: '📍', title: 'Captures the details', body: 'Property address, project type, and what the client actually wants — ready for you before you arrive.' },
-    { icon: '💬', title: 'Answers common questions', body: '“Do you do additions?” “Are you licensed and insured?” “What areas do you cover?” — answered from your site.' },
-    { icon: '🌙', title: 'Catches after-hours leads', body: 'Homeowners research projects in the evening. Those calls become booked estimates instead of missed ones.' },
-    { icon: '✉️', title: 'Summarizes every lead', body: 'A clean summary of each call — scope, budget, urgency, and next step — lands in your inbox.' },
+    { icon: 'ruler', title: 'Qualifies the project', body: 'Captures scope, timeline, and budget range up front so you know it’s worth the drive before you book it.' },
+    { icon: 'calendar', title: 'Books site visits & estimates', body: 'Drops the appointment straight into your Google or Outlook calendar with your real availability.' },
+    { icon: 'pin', title: 'Captures the details', body: 'Property address, project type, and what the client actually wants — ready for you before you arrive.' },
+    { icon: 'message', title: 'Answers common questions', body: '“Do you do additions?” “Are you licensed and insured?” “What areas do you cover?” — answered from your site.' },
+    { icon: 'moon', title: 'Catches after-hours leads', body: 'Homeowners research projects in the evening. Those calls become booked estimates instead of missed ones.' },
+    { icon: 'mail', title: 'Summarizes every lead', body: 'A clean summary of each call — scope, budget, urgency, and next step — lands in your inbox.' },
   ],
 
   setup: {
