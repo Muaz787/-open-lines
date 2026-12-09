@@ -157,22 +157,7 @@ h1 em { font-style: normal; color: var(--text-3); font-weight: 400; }
   line-height: 1.08;
 }
 
-.typewriter-phrase {
-  color: #3B7EF6;
-  display: inline-block;
-  min-height: 1em;
-}
-.typewriter-cursor {
-  display: inline-block;
-  color: #3B7EF6;
-  font-weight: 300;
-  margin-left: 2px;
-  animation: cursor-blink 1.05s step-start infinite;
-}
-@keyframes cursor-blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
-}
+.hero-accent { color: #3B7EF6; }
 
 .hero-sub {
   font-size: clamp(15px, 1.8vw, 18px); font-weight: 300; color: var(--text-2);
@@ -571,8 +556,6 @@ footer {
 .ft-social { display: flex; align-items: center; gap: 14px; }
 .ft-social a { color: var(--text-3); text-decoration: none; display: flex; align-items: center; transition: color 0.2s; }
 .ft-social a:hover { color: var(--text); }
-.status-bar { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-3); font-weight: 500; letter-spacing: 0.01em; }
-.st-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: blink 3s ease infinite; }
 
 /* ── Dashboard page ── */
 .db-nav {
@@ -2214,52 +2197,25 @@ footer {
   .trydemo { padding: 40px 18px; }
 }
 
-/* ── Integrations marquee ─────────────────────────────────────────────
-   Infinite left-to-right icon scroll. Each group is the 7 icons exactly
-   once; the track holds two identical groups and animates translateX from
-   -50% → 0, sliding one group-width to the right and looping seamlessly
-   (icons exit right, re-enter left). The marquee is width-capped and the
-   icon spacing is set so one 7-icon group (~1230px) is always WIDER than
-   the visible window (≤1120px) — so the same icon never shows twice at
-   once, even on ultra-wide displays. Uniform loop spacing is kept by
-   giving each group a leading pad equal to its gap (no trailing pad), so
-   the seam between the two groups matches the inter-icon gap. */
+/* ── Integrations: static logo row (wraps on small screens) ── */
 .integrations .sec-sub { margin-bottom: 40px; }
-.marquee {
-  /* centered strip with room on the sides on wide screens; vertical padding
-     leaves space for chip shadows / hover lift (overflow:hidden clips them) */
+.int-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px 40px;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 10px 0;
-  overflow: hidden;
-  /* soft fade so icons melt in/out at the edges instead of hard-cutting */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-}
-.marquee:hover .mq-track { animation-play-state: paused; }
-.mq-track {
-  display: flex;
-  width: max-content;
-  animation: mq-scroll 30s linear infinite;
-  will-change: transform;
-}
-.mq-group {
-  display: flex;
-  flex-shrink: 0;
-  align-items: flex-start;
-  gap: 80px;
-  margin: 0;
-  /* leading pad == gap keeps the loop seam spacing uniform */
-  padding: 6px 0 0 80px;
+  padding: 0;
   list-style: none;
 }
+.int-link { display: contents; color: inherit; text-decoration: none; }
 .mq-item {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
   width: 96px;
-  flex-shrink: 0;
   text-align: center;
 }
 .mq-chip {
@@ -2270,13 +2226,8 @@ footer {
   border-radius: 18px;
   background: var(--bg-2);
   border: 1px solid var(--border);
-  box-shadow: 0 6px 18px rgba(0, 31, 63, 0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.mq-item:hover .mq-chip {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 26px rgba(0, 31, 63, 0.12);
-}
+.mq-item:hover .mq-name { color: var(--text); }
 .mq-chip img { width: 40px; height: 40px; display: block; user-select: none; }
 .mq-name {
   font-size: 12px;
@@ -2285,22 +2236,13 @@ footer {
   color: var(--text-2);
   letter-spacing: 0.01em;
 }
-@keyframes mq-scroll {
-  from { transform: translateX(-50%); }
-  to   { transform: translateX(0); }
-}
 @media (max-width: 640px) {
   .integrations .sec-sub { margin-bottom: 30px; }
-  .mq-group { gap: 34px; padding: 6px 0 0 34px; }
+  .int-row { gap: 22px 18px; }
   .mq-item { width: 78px; gap: 9px; }
   .mq-chip { width: 56px; height: 56px; border-radius: 15px; }
   .mq-chip img { width: 32px; height: 32px; }
   .mq-name { font-size: 11px; }
-  .mq-track { animation-duration: 22s; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mq-track { animation: none; transform: translateX(0); }
-  .marquee { overflow-x: auto; }
 }
 
 /* ── Call-summary preferences (onboarding + settings) ─────────────────────

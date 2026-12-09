@@ -22,49 +22,7 @@ function formatPhone(p: string): string {
   return m ? `+1 (${m[1]}) ${m[2]}-${m[3]}` : p
 }
 
-const TYPING_PHRASES = [
-  'Realtors',
-  'Property Managers',
-  'Medical & Wellness',
-  'Law Firms',
-  'Plumbers',
-  'Restaurants',
-  'Builders',
-  'Logistics',
-  'Home Services',
-  'Landscaping',
-  'E-commerce',
-  'Retail',
-  'Automotive',
-  'Insurance',
-]
 
-function useTypewriter(phrases: string[], typeMs = 65, deleteMs = 38, pauseMs = 1800) {
-  const [displayed, setDisplayed] = useState('')
-  const [phraseIdx, setPhraseIdx] = useState(0)
-  const [deleting, setDeleting] = useState(false)
-
-  useEffect(() => {
-    const phrase = phrases[phraseIdx]
-    if (!deleting && displayed === phrase) {
-      const t = setTimeout(() => setDeleting(true), pauseMs)
-      return () => clearTimeout(t)
-    }
-    if (deleting && displayed === '') {
-      setDeleting(false)
-      setPhraseIdx(i => (i + 1) % phrases.length)
-      return
-    }
-    const t = setTimeout(() => {
-      setDisplayed(deleting
-        ? phrase.slice(0, displayed.length - 1)
-        : phrase.slice(0, displayed.length + 1))
-    }, deleting ? deleteMs : typeMs)
-    return () => clearTimeout(t)
-  }, [displayed, deleting, phraseIdx, phrases, typeMs, deleteMs, pauseMs])
-
-  return displayed
-}
 
 const PROBLEMS = [
   {
@@ -106,9 +64,10 @@ const INDUSTRIES = [
 
 const EASE = [0.4, 0, 0.2, 1] as [number, number, number, number]
 
+// Movement only: the hero must be readable before (and without) hydration.
 const up = (delay: number) => ({
-  initial: { opacity: 0, y: 18 },
-  animate: { opacity: 1, y: 0 },
+  initial: { y: 12 },
+  animate: { y: 0 },
   transition: { duration: 0.8, ease: EASE, delay },
 })
 
@@ -127,23 +86,7 @@ const LogoMark = ({ size = 28 }: { size?: number }) => (
   </svg>
 )
 
-// ── Problem section: animated line icons ──
-// Base strokes draw first; the red "problem" accent draws last.
-const probDraw = {
-  hidden: { pathLength: 0, opacity: 0 },
-  show: {
-    pathLength: 1, opacity: 1,
-    transition: { pathLength: { duration: 0.8, ease: EASE, delay: 0.25 }, opacity: { duration: 0.15, delay: 0.25 } },
-  },
-}
-const probDrawAccent = {
-  hidden: { pathLength: 0, opacity: 0 },
-  show: {
-    pathLength: 1, opacity: 1,
-    transition: { pathLength: { duration: 0.45, ease: EASE, delay: 0.85 }, opacity: { duration: 0.15, delay: 0.85 } },
-  },
-}
-
+// ── Problem section: line icons (red accent marks the problem) ──
 const PROB_ICON_PATHS: Record<string, { base: string[]; accent: string[] }> = {
   'phone-off': {
     base: ['M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7a2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91'],
@@ -166,29 +109,15 @@ const PROB_ICON_PATHS: Record<string, { base: string[]; accent: string[] }> = {
   },
 }
 
-const ProbIcon = ({ kind, animate }: { kind: string; animate: boolean }) => {
+const ProbIcon = ({ kind }: { kind: string }) => {
   const { base, accent } = PROB_ICON_PATHS[kind]
   return (
     <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor"
       strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {base.map((d, j) => animate
-        ? <motion.path key={j} d={d} variants={probDraw} />
-        : <path key={j} d={d} />
-      )}
-      {accent.map((d, j) => animate
-        ? <motion.path key={`a${j}`} d={d} stroke="#FF3B30" variants={probDrawAccent} />
-        : <path key={`a${j}`} d={d} stroke="#FF3B30" />
-      )}
+      {base.map((d, j) => <path key={j} d={d} />)}
+      {accent.map((d, j) => <path key={`a${j}`} d={d} stroke="#FF3B30" />)}
     </svg>
   )
-}
-
-const probCardVar = {
-  hidden: { opacity: 0, y: 26 },
-  show: (i: number) => ({
-    opacity: 1, y: 0,
-    transition: { duration: 0.7, ease: EASE, delay: i * 0.08 },
-  }),
 }
 
 // ── How it works: connected timeline ──
@@ -229,34 +158,17 @@ function ProcessTimeline() {
         />
       </div>
 
-      {PROCESS_STEPS.map((step, i) => (
-        <motion.div
-          key={step.n}
-          className="process-step"
-          initial={reduce ? false : { opacity: 0, x: 28 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.6, ease: EASE, delay: i * 0.05 }}
-        >
+      {PROCESS_STEPS.map((step) => (
+        <div key={step.n} className="process-step">
           <div className="process-dot">
-            <motion.span
-              className="process-dot-fill"
-              initial={reduce ? false : { scale: 0 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true, amount: 1 }}
-              transition={{ duration: 0.35, ease: EASE, delay: 0.25 + i * 0.05 }}
-            />
+            <span className="process-dot-fill" />
           </div>
-          <motion.div
-            className="process-card"
-            whileHover={reduce ? undefined : { y: -4 }}
-            transition={{ duration: 0.25, ease: EASE }}
-          >
+          <div className="process-card">
             <div className="process-num">{step.n}</div>
             <h3 className="process-title">{step.title}</h3>
             <p className="process-body">{step.body}</p>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       ))}
     </div>
   )
@@ -265,7 +177,6 @@ function ProcessTimeline() {
 export default function Home() {
   const [isDark, setIsDark]           = useState(false)
   const [activeInd, setActiveInd]     = useState('re')
-  const typedText                     = useTypewriter(TYPING_PHRASES)
   const reduceMotion   = useReducedMotion()
 
   useEffect(() => {
@@ -388,28 +299,26 @@ export default function Home() {
             <path d="M 43.2,88.4 A 39,39 0 0,1 43.2,11.6" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round"/>
             <motion.line x1="37" y1="32" x2="37" y2="68"
               stroke="currentColor" strokeWidth="4" strokeLinecap="round"
-              style={{ transformBox: 'fill-box' as 'fill-box', transformOrigin: 'center' }}
-              {...hwaveAnim(0)} />
+              style={{ transformBox: 'fill-box' as const, transformOrigin: 'center' }}
+              {...(reduceMotion ? {} : hwaveAnim(0))} />
             <motion.line x1="50" y1="24" x2="50" y2="76"
               stroke="currentColor" strokeWidth="4" strokeLinecap="round"
-              style={{ transformBox: 'fill-box' as 'fill-box', transformOrigin: 'center' }}
-              {...hwaveAnim(0.22)} />
+              style={{ transformBox: 'fill-box' as const, transformOrigin: 'center' }}
+              {...(reduceMotion ? {} : hwaveAnim(0.22))} />
             <motion.line x1="63" y1="29" x2="63" y2="71"
               stroke="currentColor" strokeWidth="4" strokeLinecap="round"
-              style={{ transformBox: 'fill-box' as 'fill-box', transformOrigin: 'center' }}
-              {...hwaveAnim(0.44)} />
+              style={{ transformBox: 'fill-box' as const, transformOrigin: 'center' }}
+              {...(reduceMotion ? {} : hwaveAnim(0.44))} />
           </svg>
         </motion.div>
 
         <motion.h1 {...up(0.3)} style={{ fontFamily: 'var(--font-syne), sans-serif' }}>
-          Your AI Receptionist for
+          Your AI receptionist
           <br />
-          <span className="typewriter-phrase">
-            {typedText}<span className="typewriter-cursor">|</span>
-          </span>
+          <span className="hero-accent">never misses a call.</span>
         </motion.h1>
         <motion.p className="hero-sub" {...up(0.5)}>
-          Answers calls, captures caller details and books appointments, around the clock.
+          It answers calls, captures caller details and books appointments around the clock, for salons, clinics, law firms, realtors and trades.
         </motion.p>
         <motion.div className="hero-cta" {...up(0.7)}>
           <a href={DEMO_BOOKING_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('demo_cta_clicked', { location: 'hero' })}>
@@ -468,24 +377,14 @@ export default function Home() {
             Every missed call is a lost client.
           </h2>
           <div className="prob-grid">
-            {PROBLEMS.map((p, i) => (
-              <motion.div
-                key={p.icon}
-                className="prob-card"
-                custom={i}
-                variants={probCardVar}
-                initial={reduceMotion ? false : 'hidden'}
-                whileInView="show"
-                viewport={{ once: true, amount: 0.4 }}
-                whileHover={reduceMotion ? undefined : { y: -5 }}
-                transition={{ duration: 0.25, ease: EASE }}
-              >
+            {PROBLEMS.map((p) => (
+              <div key={p.icon} className="prob-card">
                 <div className="prob-icon-wrap">
-                  <ProbIcon kind={p.icon} animate={!reduceMotion} />
+                  <ProbIcon kind={p.icon} />
                 </div>
                 <h3 className="prob-title">{p.title}</h3>
                 <p className="prob-desc">{p.body}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -553,7 +452,7 @@ export default function Home() {
       <section className="sec" id="industries">
         <div className="wrap">
           <div className="sec-label">8 Industries</div>
-          <h2 style={{ fontFamily: 'var(--font-syne), sans-serif' }}>Built for businesses<br />that can't miss a call.</h2>
+          <h2 style={{ fontFamily: 'var(--font-syne), sans-serif' }}>Built for businesses<br />that can&rsquo;t miss a call.</h2>
           <p className="sec-sub" style={{ marginBottom: 0 }}>
             One platform, pre-configured for your industry. Click to see it in action.
           </p>
@@ -792,7 +691,7 @@ export default function Home() {
             Your receptionist.<br />Never off the clock.
           </h2>
           <p style={{ fontSize: 15, color: 'var(--text-2)', fontWeight: 300, maxWidth: 400, margin: '0 auto 36px', lineHeight: 1.7 }}>
-            Not sure which plan fits? We'll walk you through it live — or you can set up your agent right now in under 10 minutes.
+            Not sure which plan fits? We&rsquo;ll walk you through it live — or you can set up your agent right now in under 10 minutes.
           </p>
           <div className="cta-row" style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
             <a href={DEMO_BOOKING_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('demo_cta_clicked', { location: 'bottom_cta' })}>
@@ -833,10 +732,6 @@ export default function Home() {
             <a href="https://www.linkedin.com/company/open-lines1" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             </a>
-          </div>
-          <div className="status-bar">
-            <div className="st-dot" />
-            System Status: Online
           </div>
           <ElevenLabsGrantBadge />
         </div>
