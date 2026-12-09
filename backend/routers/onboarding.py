@@ -644,11 +644,33 @@ async def provision(request: Request, body: ProvisionRequest, background_tasks: 
             result["trial_activation"] = "card" if trial_sub.get("ok") else "fallback"
 
         return result
-    except HTTPException:
+    except HTTPException as e:
+        if e.status_code >= 500:
+            await _alert_signup_failure(body, e.status_code, e.detail)
         raise
     except Exception as e:
         logger.error("Unexpected error provisioning '%s': %s", body.business_name, e)
+        await _alert_signup_failure(body, 500, f"{type(e).__name__}: {e}")
         raise HTTPException(status_code=500, detail="Provisioning failed unexpectedly")
+
+
+async def _alert_signup_failure(body, status_code: int, detail) -> None:
+    """Email the founder about a server-side signup failure. Never raises.
+
+    4xx are the customer's to fix (bad card, country already set) and are not
+    sent. Runs Resend's sync client off the event loop, and is bounded so a slow
+    email provider cannot hold up the error response the customer is waiting on.
+    """
+    import asyncio
+    from services.email import send_signup_failure_alert_email
+    try:
+        await asyncio.wait_for(asyncio.to_thread(
+            send_signup_failure_alert_email,
+            business_name=body.business_name, country=body.country or "",
+            industry=body.industry, website_url=body.website_url or "",
+            status_code=status_code, detail=str(detail)), timeout=10)
+    except Exception as e:
+        logger.error("Signup-failure alert could not be sent: %s", e)
 
 
 class SettingsUpdateRequest(BaseModel):
