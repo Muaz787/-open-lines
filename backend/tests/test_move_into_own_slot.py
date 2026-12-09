@@ -124,16 +124,22 @@ async def test_own_slot_extras_only_for_that_booking_service_and_place(change):
 
 
 async def test_the_recheck_uses_a_fresh_read():
-    with patch("services.square_booking.search_availability",
-               new=AsyncMock(return_value=_avail(t(10), t(10, 30)))):
-        assert await sb.free_once_moved("tok", location_id="L1", variation_id="V1",
-                                        team_member_id="TM-1", own_start=t(9), minutes=60,
-                                        target=t(9, 30))
-    with patch("services.square_booking.search_availability",
-               new=AsyncMock(return_value=_avail(t(10, 30)))):
-        assert not await sb.free_once_moved("tok", location_id="L1", variation_id="V1",
+    # The clock is frozen before the fixed test day: the code (rightly) never asks
+    # Square about the past, so a real clock made this fail once Nov 20 passed.
+    with patch("services.square_booking.datetime") as fake_dt:
+        fake_dt.now.return_value = t(6).astimezone(timezone.utc)
+        fake_dt.side_effect = lambda *a, **k: datetime(*a, **k)
+        fake_dt.fromisoformat = datetime.fromisoformat
+        with patch("services.square_booking.search_availability",
+                   new=AsyncMock(return_value=_avail(t(10), t(10, 30)))):
+            assert await sb.free_once_moved("tok", location_id="L1", variation_id="V1",
                                             team_member_id="TM-1", own_start=t(9), minutes=60,
                                             target=t(9, 30))
+        with patch("services.square_booking.search_availability",
+                   new=AsyncMock(return_value=_avail(t(10, 30)))):
+            assert not await sb.free_once_moved("tok", location_id="L1", variation_id="V1",
+                                                team_member_id="TM-1", own_start=t(9), minutes=60,
+                                                target=t(9, 30))
 
 
 # ═════════════ Square: the move itself goes in place (UpdateBooking) ═════════
