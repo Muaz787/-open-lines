@@ -51,9 +51,9 @@ export const INTEGRATIONS: IntegrationContent[] = [
       { title: 'It appears where you already look', body: 'On the phone in your pocket, in the view your team already has open, with the caller’s details attached.' },
     ],
     benefits: [
-      { icon: '⚡', title: 'No gap between promise and record', body: 'The slot is written down in the same moment it is offered, which is what actually prevents a double booking.' },
-      { icon: '🔄', title: 'One diary, not two', body: 'Nothing to keep in sync and no booking calendar to remember to check, because the appointment lives in the only calendar you have.' },
-      { icon: '🧩', title: 'Your own blocks are respected', body: 'Personal commitments in the same calendar protect your time automatically — which is the argument for keeping them there.' },
+      { icon: 'bolt', title: 'No gap between promise and record', body: 'The slot is written down in the same moment it is offered, which is what actually prevents a double booking.' },
+      { icon: 'repeat', title: 'One diary, not two', body: 'Nothing to keep in sync and no booking calendar to remember to check, because the appointment lives in the only calendar you have.' },
+      { icon: 'puzzle', title: 'Your own blocks are respected', body: 'Personal commitments in the same calendar protect your time automatically — which is the argument for keeping them there.' },
     ],
     faqs: [
       { q: 'Which calendar does it book into?', a: 'Your primary Google Calendar — the one your phone already shows. There is no separate booking calendar to keep an eye on.' },
@@ -103,9 +103,9 @@ export const INTEGRATIONS: IntegrationContent[] = [
       { title: 'It lands where your team books', body: 'An individual diary, a shared mailbox or a room calendar — wherever your colleagues already look.' },
     ],
     benefits: [
-      { icon: '⚡', title: 'Free/busy, not a copy', body: 'Availability is read at the moment of the call. Nothing about your diary is exported or held elsewhere to make booking work.' },
-      { icon: '🔄', title: 'An ordinary calendar item', body: 'It syncs to phones, shows in Teams, and can be forwarded or amended by anyone who would normally amend a meeting.' },
-      { icon: '🧩', title: 'Your administrator stays in charge', body: 'Conditional access, retention and sharing limits continue to apply. Connecting a phone line does not create an exception to them.' },
+      { icon: 'bolt', title: 'Free/busy, not a copy', body: 'Availability is read at the moment of the call. Nothing about your diary is exported or held elsewhere to make booking work.' },
+      { icon: 'repeat', title: 'An ordinary calendar item', body: 'It syncs to phones, shows in Teams, and can be forwarded or amended by anyone who would normally amend a meeting.' },
+      { icon: 'puzzle', title: 'Your administrator stays in charge', body: 'Conditional access, retention and sharing limits continue to apply. Connecting a phone line does not create an exception to them.' },
     ],
     faqs: [
       { q: 'Does it work with Microsoft 365 and Exchange?', a: 'Yes. You authorise it from your own Microsoft account and it reads the calendar that account can see — whether that is a personal mailbox, a shared one, or a room.' },
@@ -163,12 +163,12 @@ export const INTEGRATIONS: IntegrationContent[] = [
       { title: 'The booking lands in Square', body: 'Once the caller confirms, the appointment is written to your Square Appointments calendar against a real Square customer record.' },
     ],
     benefits: [
-      { icon: '⚡', title: 'Live Square availability', body: 'Reads your real Square Appointments calendar and books only open slots — no clashes with existing bookings.' },
-      { icon: '📍', title: 'Knows which branch', body: 'Run more than one location? The caller says which, and availability and the booking are scoped to that branch.' },
-      { icon: '🗂️', title: 'One source of truth', body: 'Phone bookings land in the same Square calendar as your walk-ins and online bookings.' },
-      { icon: '🔁', title: 'Cancels and moves too', body: 'Callers can cancel or reschedule an existing appointment on the phone, without reaching anyone.' },
-      { icon: '👤', title: 'Asks for a person by name', body: 'If a caller wants a particular stylist, barber or practitioner, it books that person’s real availability.' },
-      { icon: '🧩', title: 'No new software', body: 'Keep running Square exactly as you do. Open Lines just answers the phone and books into it.' },
+      { icon: 'bolt', title: 'Live Square availability', body: 'Reads your real Square Appointments calendar and books only open slots — no clashes with existing bookings.' },
+      { icon: 'pin', title: 'Knows which branch', body: 'Run more than one location? The caller says which, and availability and the booking are scoped to that branch.' },
+      { icon: 'layers', title: 'One source of truth', body: 'Phone bookings land in the same Square calendar as your walk-ins and online bookings.' },
+      { icon: 'repeat', title: 'Cancels and moves too', body: 'Callers can cancel or reschedule an existing appointment on the phone, without reaching anyone.' },
+      { icon: 'user', title: 'Asks for a person by name', body: 'If a caller wants a particular stylist, barber or practitioner, it books that person’s real availability.' },
+      { icon: 'puzzle', title: 'No new software', body: 'Keep running Square exactly as you do. Open Lines just answers the phone and books into it.' },
     ],
     faqs: [
       { q: 'Does it book into my real Square calendar?', a: 'Yes. Open Lines reads your live Square Appointments availability and books confirmed appointments straight into your Square calendar — the same place your walk-ins and online bookings live.' },
@@ -223,9 +223,9 @@ export const INTEGRATIONS: IntegrationContent[] = [
       { title: 'HubSpot updates itself', body: 'The contact is created or updated and the call summary is added as a note — automatically.' },
     ],
     benefits: [
-      { icon: '🧠', title: 'No manual data entry', body: 'Every call becomes a contact and a structured note in HubSpot without anyone typing it up.' },
-      { icon: '🎯', title: 'Context on every lead', body: 'Summary, urgency, and suggested next step are attached so follow-up is fast and informed.' },
-      { icon: '📈', title: 'A pipeline that reflects reality', body: 'Phone leads land in HubSpot the moment the call ends, so nothing slips through the cracks.' },
+      { icon: 'book', title: 'No manual data entry', body: 'Every call becomes a contact and a structured note in HubSpot without anyone typing it up.' },
+      { icon: 'target', title: 'Context on every lead', body: 'Summary, urgency, and suggested next step are attached so follow-up is fast and informed.' },
+      { icon: 'trend', title: 'A pipeline that reflects reality', body: 'Phone leads land in HubSpot the moment the call ends, so nothing slips through the cracks.' },
     ],
     faqs: [
       { q: 'What gets sent to HubSpot after a call?', a: 'Open Lines creates or updates the contact and adds an AI-generated call summary as a note — including the caller’s details, how urgent the matter was, and the suggested next step.' },
@@ -276,9 +276,9 @@ export const INTEGRATIONS: IntegrationContent[] = [
       { title: 'Your channel gets the message', body: 'A single Slack message lands with caller details, urgency, summary, and next step.' },
     ],
     benefits: [
-      { icon: '⚡', title: 'Real-time visibility', body: 'The whole team sees every call the moment it ends, right where they already work.' },
-      { icon: '🎯', title: 'Signal, not noise', body: 'One clean message per call — caller, urgency, summary, next step — with no transcripts to scroll.' },
-      { icon: '📣', title: 'Any channel you choose', body: 'Route call updates to a front-desk, sales, or on-call channel — wherever your team lives.' },
+      { icon: 'bolt', title: 'Real-time visibility', body: 'The whole team sees every call the moment it ends, right where they already work.' },
+      { icon: 'target', title: 'Signal, not noise', body: 'One clean message per call — caller, urgency, summary, next step — with no transcripts to scroll.' },
+      { icon: 'megaphone', title: 'Any channel you choose', body: 'Route call updates to a front-desk, sales, or on-call channel — wherever your team lives.' },
     ],
     faqs: [
       { q: 'What does the Slack message include?', a: 'Each message has the caller’s name and phone, how urgent the call was, an AI-generated summary, and the suggested next step — one message per call.' },
@@ -327,9 +327,9 @@ export const INTEGRATIONS: IntegrationContent[] = [
       { title: 'The deposit is paid before they arrive', body: 'The caller pays in a tap and the funds settle into your own Stripe account.' },
     ],
     benefits: [
-      { icon: '🛡️', title: 'Fewer no-shows', body: 'A paid deposit means the booking is real — the calendar slots you lose to no-shows get protected.' },
-      { icon: '🔗', title: 'Secure, tap-to-pay link', body: 'The caller gets a secure Stripe link by text and pays in seconds — no card details taken over the phone.' },
-      { icon: '🏦', title: 'Straight to your account', body: 'Deposits settle into your own Stripe account, so the money is yours from the moment it’s paid.' },
+      { icon: 'shield', title: 'Fewer no-shows', body: 'A paid deposit means the booking is real — the calendar slots you lose to no-shows get protected.' },
+      { icon: 'link', title: 'Secure, tap-to-pay link', body: 'The caller gets a secure Stripe link by text and pays in seconds — no card details taken over the phone.' },
+      { icon: 'bank', title: 'Straight to your account', body: 'Deposits settle into your own Stripe account, so the money is yours from the moment it’s paid.' },
     ],
     faqs: [
       { q: 'How does it collect the deposit?', a: 'When Open Lines books an appointment, it texts the caller a secure Stripe payment link. The caller pays in a tap — no card details are read out over the phone.' },

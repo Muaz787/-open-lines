@@ -47,7 +47,8 @@ export default function IntegrationsHub() {
                 href={`/integrations/${i.slug}`}
                 style={{ display: 'block', background: 'var(--bg-2)', border: '1px solid var(--border-2)', borderRadius: 16, padding: '22px 22px', color: 'inherit' }}
               >
-                <div style={{ fontSize: 26, marginBottom: 10 }}>{i.emoji}</div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/integrations/${i.slug}.svg`} alt="" width={32} height={32} style={{ display: 'block', marginBottom: 12 }} />
                 <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text)', marginBottom: 4 }}>{i.name}</div>
                 <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--accent-text)', marginBottom: 8 }}>{i.eyebrow}</div>
                 <p style={{ fontSize: 14, color: 'var(--text-2)', lineHeight: 1.6, margin: 0, fontWeight: 300 }}>{i.subhead}</p>

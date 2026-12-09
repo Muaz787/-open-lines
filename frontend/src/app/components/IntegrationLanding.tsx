@@ -7,6 +7,7 @@ import Breadcrumbs from './Breadcrumbs'
 import RelatedLinks from './RelatedLinks'
 import { FaqJsonLd, BreadcrumbJsonLd, ServiceJsonLd } from './JsonLd'
 import type { IntegrationContent } from '../integrations/integrations-data'
+import FeatureIcon from './FeatureIcon'
 
 /* Running text is 400, not 300. At 14-17px on a light ground the thin weight
    renders faint enough to be hard work on a normal laptop screen — it reads as
@@ -38,10 +39,7 @@ export default function IntegrationLanding({ content: c }: { content: Integratio
           <Breadcrumbs trail={[{ name: 'Home', path: '/' }, { name: 'Integrations', path: '/integrations' }, { name: c.name, path: `/integrations/${c.slug}` }]} />
           <div className="sec-label">{c.eyebrow}</div>
           <h1 style={{ fontFamily: 'var(--font-syne), sans-serif', fontSize: 'clamp(30px, 4.6vw, 48px)', fontWeight: 700, letterSpacing: '-0.025em', lineHeight: 1.1, marginBottom: 18 }}>
-            {/* The emoji is a stand-in for artwork. Where real artwork exists
-                it says the same thing better, and both together reads as
-                decoration. */}
-            {!c.hero && <span style={{ fontSize: '0.9em', marginRight: 10 }}>{c.emoji}</span>}{c.h1}
+            {c.h1}
           </h1>
           <p style={{ fontSize: 17, color: 'var(--text-2)', lineHeight: 1.7, fontWeight: 400, marginBottom: 30, maxWidth: 640 }}>
             {c.subhead}
@@ -102,7 +100,7 @@ export default function IntegrationLanding({ content: c }: { content: Integratio
           <div style={gridAuto}>
             {c.benefits.map(b => (
               <div key={b.title} style={cardBox}>
-                <div style={{ fontSize: 24, marginBottom: 10 }}>{b.icon}</div>
+                <div style={{ marginBottom: 12 }}><FeatureIcon name={b.icon} /></div>
                 <div style={{ fontSize: 16, fontWeight: 600, marginBottom: 6 }}>{b.title}</div>
                 <p style={{ fontSize: 14, color: 'var(--text-2)', lineHeight: 1.6, margin: 0, fontWeight: 400 }}>{b.body}</p>
               </div>

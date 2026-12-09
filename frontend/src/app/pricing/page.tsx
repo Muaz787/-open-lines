@@ -6,6 +6,7 @@ import SiteNav from '../components/SiteNav'
 import { ProductJsonLd } from '../components/JsonLd'
 import { PLANS } from '@/lib/plans'
 import SiteFooter from '../components/SiteFooter'
+import FeatureIcon from '../components/FeatureIcon'
 
 export const metadata: Metadata = {
   title: 'Pricing — Open Lines AI',
@@ -15,12 +16,12 @@ export const metadata: Metadata = {
 
 
 const ALL_INCLUDED = [
-  { icon: '📞', label: 'Answers calls, 24/7', sub: 'Day, night, weekends and holidays' },
-  { icon: '🧠', label: 'Trained on your business', sub: 'Website, files, and custom FAQs' },
-  { icon: '👤', label: 'Recognises returning callers', sub: 'Greets by name and recalls history' },
-  { icon: '📋', label: 'Qualifies leads', sub: 'Custom questions for your industry' },
-  { icon: '📧', label: 'Email summary after each call', sub: 'Name, intent, urgency & next step' },
-  { icon: '🔒', label: 'Your own Twilio number', sub: 'Dedicated line, never shared' },
+  { icon: 'phone', label: 'Answers calls, 24/7', sub: 'Day, night, weekends and holidays' },
+  { icon: 'book', label: 'Trained on your business', sub: 'Website, files, and custom FAQs' },
+  { icon: 'user', label: 'Recognises returning callers', sub: 'Greets by name and recalls history' },
+  { icon: 'clipboard', label: 'Qualifies leads', sub: 'Custom questions for your industry' },
+  { icon: 'mail', label: 'Email summary after each call', sub: 'Name, intent, urgency & next step' },
+  { icon: 'lock', label: 'Your own Twilio number', sub: 'Dedicated line, never shared' },
 ]
 
 const FAQS = [
@@ -101,9 +102,9 @@ export default function PricingPage() {
                   width: 42, height: 42, borderRadius: 10,
                   background: 'var(--bg)', border: '1px solid var(--border)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: 20, flexShrink: 0,
+                  flexShrink: 0,
                 }}>
-                  {item.icon}
+                  <FeatureIcon name={item.icon} size={20} />
                 </div>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', marginBottom: 3 }}>

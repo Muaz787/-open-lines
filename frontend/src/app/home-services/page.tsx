@@ -39,12 +39,12 @@ const HOME_SERVICES: VerticalContent = {
   solutionHeading: 'A dispatcher that never misses a call.',
   solutionSub: 'It answers in a friendly, natural voice, tells an emergency from a routine job, captures the address and the problem, and books the service call — 24/7, even when every tech is already out.',
   features: [
-    { icon: '🚨', title: 'Triages urgent vs. routine', body: 'No heat, no water, sparks — flagged urgent so you can respond fast. Routine jobs get booked in normally.' },
-    { icon: '📍', title: 'Captures the job details', body: 'Address, the problem, the equipment, and access notes — everything the tech needs before they roll.' },
-    { icon: '📅', title: 'Books the service call', body: 'Drops the appointment straight into your Google or Outlook calendar with real availability.' },
-    { icon: '💬', title: 'Answers the basics', body: '“Do you service my area?” “What are your call-out rates?” “Are you licensed?” — answered from your site.' },
-    { icon: '🌙', title: 'Covers nights & weekends', body: 'The after-hours emergencies you’re currently missing become booked jobs on Monday morning.' },
-    { icon: '✉️', title: 'Texts you the details', body: 'Every call comes through as a clean summary by text and email so nothing gets lost between jobs.' },
+    { icon: 'alert', title: 'Triages urgent vs. routine', body: 'No heat, no water, sparks — flagged urgent so you can respond fast. Routine jobs get booked in normally.' },
+    { icon: 'pin', title: 'Captures the job details', body: 'Address, the problem, the equipment, and access notes — everything the tech needs before they roll.' },
+    { icon: 'calendar', title: 'Books the service call', body: 'Drops the appointment straight into your Google or Outlook calendar with real availability.' },
+    { icon: 'message', title: 'Answers the basics', body: '“Do you service my area?” “What are your call-out rates?” “Are you licensed?” — answered from your site.' },
+    { icon: 'moon', title: 'Covers nights & weekends', body: 'The after-hours emergencies you’re currently missing become booked jobs on Monday morning.' },
+    { icon: 'mail', title: 'Texts you the details', body: 'Every call comes through as a clean summary by text and email so nothing gets lost between jobs.' },
   ],
 
   setup: {

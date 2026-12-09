@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
+import FeatureIcon from '../components/FeatureIcon'
 
 export const metadata: Metadata = {
   title: 'Support — Open Lines AI',
@@ -51,7 +52,7 @@ export default function SupportPage() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, marginBottom: 48 }}>
           {[
             {
-              icon: '✉',
+              icon: 'mail',
               label: 'Email support',
               desc: 'Send us a message and we\'ll reply within 24 hours.',
               cta: 'support@openlines.ai',
@@ -59,7 +60,7 @@ export default function SupportPage() {
               external: false,
             },
             {
-              icon: '💬',
+              icon: 'message',
               label: 'Live chat',
               desc: 'Chat with the team directly in your dashboard.',
               cta: 'Open dashboard',
@@ -67,7 +68,7 @@ export default function SupportPage() {
               external: false,
             },
             {
-              icon: '📅',
+              icon: 'calendar',
               label: 'Book a demo',
               desc: 'Get a 20-minute walkthrough with a product expert.',
               cta: 'Schedule now',
@@ -81,7 +82,7 @@ export default function SupportPage() {
               {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               style={{ display: 'block', padding: '20px 18px', background: 'var(--bg-2)', border: '1px solid var(--border)', borderRadius: 14, textDecoration: 'none' }}
             >
-              <div style={{ fontSize: 24, marginBottom: 10 }}>{icon}</div>
+              <div style={{ marginBottom: 12 }}><FeatureIcon name={icon} /></div>
               <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', marginBottom: 6 }}>{label}</div>
               <div style={{ fontSize: 13, color: 'var(--text-2)', lineHeight: 1.6, marginBottom: 14 }}>{desc}</div>
               <div style={{ fontSize: 13, color: 'var(--accent-text)', fontWeight: 500 }}>{cta} →</div>

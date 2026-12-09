@@ -5,6 +5,7 @@ import SiteFooter from '../components/SiteFooter'
 import PageCta from '../components/PageCta'
 import Breadcrumbs from '../components/Breadcrumbs'
 import { FaqJsonLd, BreadcrumbJsonLd, ServiceJsonLd } from '../components/JsonLd'
+import FeatureIcon from '../components/FeatureIcon'
 
 /**
  * Multi-location booking.
@@ -55,17 +56,17 @@ const STEPS = [
 ]
 
 const DETAIL = [
-  { icon: '📍', title: 'Each branch keeps its own calendar',
+  { icon: 'pin', title: 'Each branch keeps its own calendar',
     body: 'Availability is read per location, so a slot that is free in Dublin is never offered to someone asking for Cork.' },
-  { icon: '👥', title: 'Staff belong to a branch',
+  { icon: 'users', title: 'Staff belong to a branch',
     body: 'Your Square team members are scoped to the locations they work at, so a caller asking for someone by name gets that person’s real availability where they actually are.' },
-  { icon: '🧾', title: 'So do services',
+  { icon: 'receipt', title: 'So do services',
     body: 'If a treatment is only offered at two of your four branches, it is only bookable at those two.' },
-  { icon: '🔒', title: 'A branch you have not switched on stays invisible',
+  { icon: 'lock', title: 'A branch you have not switched on stays invisible',
     body: 'It is not offered, and it is not a clarification candidate either. Offering somewhere you cannot serve is worse than not mentioning it.' },
-  { icon: '🔁', title: 'Reschedules stay at the same branch',
+  { icon: 'repeat', title: 'Reschedules stay at the same branch',
     body: 'A caller can move an appointment to a new time for the same service at the same location.' },
-  { icon: '🙋', title: 'Moving between branches is handed to your team',
+  { icon: 'handoff', title: 'Moving between branches is handed to your team',
     body: 'It is deliberately not automated, and the AI will not cancel-and-rebook to imitate one. It says your team will arrange it, and takes the details.' },
 ]
 
@@ -170,7 +171,7 @@ export default function MultiLocationPage() {
           <div style={grid}>
             {DETAIL.map(d => (
               <div key={d.title} style={card}>
-                <div style={{ fontSize: 22, marginBottom: 10 }}>{d.icon}</div>
+                <div style={{ marginBottom: 12 }}><FeatureIcon name={d.icon} /></div>
                 <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text)', marginBottom: 6 }}>{d.title}</div>
                 <p style={{ fontSize: 14.5, color: 'var(--text-2)', lineHeight: 1.65, margin: 0 }}>{d.body}</p>
               </div>

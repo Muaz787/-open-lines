@@ -9,6 +9,8 @@ import CustomerStory, { type Story } from './CustomerStory'
 import { FaqJsonLd, BreadcrumbJsonLd, ServiceJsonLd } from './JsonLd'
 import { trackEvent, getUtmParams } from '@/lib/analytics'
 import { PLANS } from '@/lib/plans'
+import FeatureIcon from './FeatureIcon'
+import { CalendarDays, CircleCheck, Phone } from 'lucide-react'
 
 /* ─────────────────────────────────────────────────────────────
    Content model — one plain, serializable object per vertical.
@@ -98,10 +100,10 @@ function CallMock() {
       <Bubble who="Caller">Hi, are you taking new appointments this week?</Bubble>
       <Bubble who="Open Lines AI" ai>Absolutely — I can book you in. What day works, and is there someone you usually see?</Bubble>
       <Bubble who="Caller">Thursday afternoon if you have it.</Bubble>
-      <Bubble who="Open Lines AI" ai>Thursday at 2:30 is open. I&apos;ll lock it in and text you a confirmation. 🎉</Bubble>
+      <Bubble who="Open Lines AI" ai>Thursday at 2:30 is open. I&apos;ll lock it in and text you a confirmation.</Bubble>
 
       <div style={{ marginTop: 16, display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: 'var(--accent-dim)', borderRadius: 10 }}>
-        <span style={{ fontSize: 15 }}>✅</span>
+        <CircleCheck size={16} strokeWidth={1.8} aria-hidden="true" style={{ color: 'var(--accent-text)', flexShrink: 0 }} />
         <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--accent-text)' }}>Appointment booked &amp; synced to your calendar</span>
       </div>
     </div>
@@ -113,12 +115,12 @@ function TextbackMock({ business, reply }: { business: string; reply: string }) 
   return (
     <div style={mockCard}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
-        <span style={{ fontSize: 15 }}>📞</span>
+        <Phone size={15} strokeWidth={1.8} aria-hidden="true" style={{ color: 'var(--text-2)', flexShrink: 0 }} />
         <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-2)' }}>Answered live, then texted a confirmation</span>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <div style={smsMissed}>📞 Call answered by your AI receptionist · 0:48</div>
+        <div style={smsMissed}>Call answered by your AI receptionist · 0:48</div>
         <div style={mockLabel}>On the call</div>
         <div style={smsIn}>{reply}</div>
         <div style={{ ...mockLabel, color: 'var(--accent-text)' }}>Text sent to caller</div>
@@ -134,7 +136,7 @@ function CalendarMock({ name, service, when, withWho }: { name: string; service:
   return (
     <div style={mockCard}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
-        <span style={{ fontSize: 15 }}>📅</span>
+        <CalendarDays size={15} strokeWidth={1.8} aria-hidden="true" style={{ color: 'var(--text-2)', flexShrink: 0 }} />
         <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-2)' }}>Booking confirmed</span>
       </div>
       <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
@@ -241,7 +243,7 @@ export default function VerticalLanding({ content: c }: { content: VerticalConte
           <div style={gridAuto}>
             {c.features.map(f => (
               <div key={f.title} style={cardBox}>
-                <div style={{ fontSize: 24, marginBottom: 10 }}>{f.icon}</div>
+                <div style={{ marginBottom: 12 }}><FeatureIcon name={f.icon} /></div>
                 <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text)', marginBottom: 6 }}>{f.title}</div>
                 <p style={{ fontSize: 14, color: 'var(--text-2)', lineHeight: 1.6, margin: 0, fontWeight: 400 }}>{f.body}</p>
               </div>

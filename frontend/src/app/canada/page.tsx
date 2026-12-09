@@ -39,10 +39,10 @@ const CANADA: VerticalContent = {
   solutionHeading: 'Answers, books, and tells you what happened',
   solutionSub: 'Not a message service. It reads your real availability and writes the appointment into the calendar you already use.',
   features: [
-    { icon: '📍', title: 'A real local number', body: 'Choose a number in your own area code — Toronto, Montreal, Calgary, Vancouver — or keep the number you already have and forward it.' },
-    { icon: '📅', title: 'Books into your calendar', body: 'Google Calendar, Outlook or Square Appointments. The slot is written in as it is offered, so it is genuinely gone for the next caller.' },
-    { icon: '🔔', title: 'Tells you what was said', body: 'A summary of every call by email or text, so you know what happened without listening to anything.' },
-    { icon: '🧾', title: 'Billed the way a Canadian supplier bills', body: 'Sales tax at your province’s rate, itemised on the invoice, recoverable in the ordinary way if you are registered. No cross-border paperwork to reconcile.' },
+    { icon: 'pin', title: 'A real local number', body: 'Choose a number in your own area code — Toronto, Montreal, Calgary, Vancouver — or keep the number you already have and forward it.' },
+    { icon: 'calendar', title: 'Books into your calendar', body: 'Google Calendar, Outlook or Square Appointments. The slot is written in as it is offered, so it is genuinely gone for the next caller.' },
+    { icon: 'bell', title: 'Tells you what was said', body: 'A summary of every call by email or text, so you know what happened without listening to anything.' },
+    { icon: 'receipt', title: 'Billed the way a Canadian supplier bills', body: 'Sales tax at your province’s rate, itemised on the invoice, recoverable in the ordinary way if you are registered. No cross-border paperwork to reconcile.' },
   ],
 
   setup: {

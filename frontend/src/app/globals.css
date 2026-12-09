@@ -699,19 +699,13 @@ footer {
   position: relative;
   box-shadow: var(--shadow);
 }
-.pp-card.pp-popular {
-  border: 2px solid var(--accent);
-  transform: translateY(-8px);
-  box-shadow: 0 20px 60px rgba(52, 199, 89, 0.12);
-}
-.pp-accent { height: 3px; border-radius: 16px 16px 0 0; }
+.pp-card.pp-popular { border: 2px solid var(--accent); }
 /* Floating ribbon centered on the card's top edge — clear of the toggle */
 .pp-badge {
   position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
   background: var(--accent); color: var(--bg);
   font-size: 10px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap;
   text-transform: uppercase; padding: 4px 12px; border-radius: 20px;
-  box-shadow: 0 4px 12px rgba(52, 199, 89, 0.28);
 }
 .pp-body { padding: 26px 26px 30px; }
 
@@ -724,7 +718,8 @@ footer {
   text-transform: uppercase; color: var(--text-3);
 }
 
-/* The per-card toggle */
+/* One billing toggle above the cards */
+.pp-toggle-row { display: flex; justify-content: center; margin-bottom: 28px; }
 .pp-toggle {
   display: inline-flex; padding: 2px;
   background: var(--bg); border: 1px solid var(--border-2);
@@ -733,12 +728,12 @@ footer {
 .pp-toggle button {
   border: none; background: transparent; cursor: pointer;
   font-family: var(--font-dm), sans-serif;
-  font-size: 11px; font-weight: 600; color: var(--text-3);
-  padding: 5px 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; color: var(--text-2);
+  padding: 7px 16px; border-radius: 999px;
   transition: background 0.18s, color 0.18s;
 }
 .pp-toggle button.on {
-  background: var(--accent); color: var(--bg);
+  background: var(--text); color: var(--bg);
 }
 
 .pp-price { display: flex; align-items: flex-end; gap: 4px; margin-bottom: 5px; }
@@ -770,7 +765,6 @@ footer {
 
 @media (max-width: 900px) {
   .pp-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
-  .pp-card.pp-popular { transform: none; }
 }
 .pricing-inner { max-width: 1080px; margin: 0 auto; padding: 80px 40px; }
 .pricing-faq-inner { max-width: 720px; margin: 0 auto; padding: 80px 40px; }

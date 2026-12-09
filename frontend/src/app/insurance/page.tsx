@@ -39,12 +39,12 @@ const INSURANCE: VerticalContent = {
   solutionHeading: 'Intake handled, claims flagged, callbacks booked.',
   solutionSub: 'It answers in a professional, natural voice, takes new-quote and policy intake, flags claims as priority, and books a callback with a licensed advisor — 24/7. It captures details; it never gives regulated advice or binds coverage.',
   features: [
-    { icon: '📋', title: 'Takes new-quote intake', body: 'Captures the coverage type, key details, and contact info so an advisor can prepare the quote before calling back.' },
-    { icon: '🚨', title: 'Flags claims for priority', body: 'Callers reporting a claim are marked urgent and routed for a fast callback — no one waits on hold in a crisis.' },
-    { icon: '📅', title: 'Books advisor callbacks', body: 'Schedules a callback with a licensed advisor straight into your Google or Outlook calendar.' },
-    { icon: '💬', title: 'Answers common questions', body: '“Do you write commercial?” “What do you need for a home quote?” “Where are you located?” — from your site.' },
-    { icon: '🌙', title: 'Covers after hours', body: 'The evening and weekend quote-shoppers you’re missing today become booked callbacks for your team.' },
-    { icon: '✉️', title: 'Summarizes every call', body: 'A structured summary of each caller — coverage type, urgency, and next step — lands in your inbox and CRM.' },
+    { icon: 'clipboard', title: 'Takes new-quote intake', body: 'Captures the coverage type, key details, and contact info so an advisor can prepare the quote before calling back.' },
+    { icon: 'alert', title: 'Flags claims for priority', body: 'Callers reporting a claim are marked urgent and routed for a fast callback — no one waits on hold in a crisis.' },
+    { icon: 'calendar', title: 'Books advisor callbacks', body: 'Schedules a callback with a licensed advisor straight into your Google or Outlook calendar.' },
+    { icon: 'message', title: 'Answers common questions', body: '“Do you write commercial?” “What do you need for a home quote?” “Where are you located?” — from your site.' },
+    { icon: 'moon', title: 'Covers after hours', body: 'The evening and weekend quote-shoppers you’re missing today become booked callbacks for your team.' },
+    { icon: 'mail', title: 'Summarizes every call', body: 'A structured summary of each caller — coverage type, urgency, and next step — lands in your inbox and CRM.' },
   ],
 
   setup: {

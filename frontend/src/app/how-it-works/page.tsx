@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
 import PageCta from '../components/PageCta'
+import FeatureIcon from '../components/FeatureIcon'
 
 export const metadata: Metadata = {
   title: 'How it works — Open Lines AI',
@@ -17,24 +18,24 @@ const STEPS = [
 ]
 
 const ON_CALL = [
-  { icon: '📞', title: 'Answers instantly, 24/7', body: 'Every call is picked up — day, night, weekends, holidays, or when your line is busy.' },
-  { icon: '👋', title: 'Recognises returning callers', body: 'Greets them by name and picks up where they left off.' },
-  { icon: '📋', title: 'Qualifies the lead', body: 'Captures name, reason for calling, urgency and the details you care about.' },
-  { icon: '💬', title: 'Answers questions', body: 'From your website and uploaded documents — hours, services, pricing, policies.' },
-  { icon: '📅', title: 'Books the appointment', body: 'Straight into your Google, Outlook or Square calendar — with a specific team member if asked.' },
-  { icon: '💳', title: 'Takes a deposit', body: 'Sends a secure Stripe or Square payment link by text to cut no-shows (Pro & Business).' },
+  { icon: 'phone', title: 'Answers instantly, 24/7', body: 'Every call is picked up — day, night, weekends, holidays, or when your line is busy.' },
+  { icon: 'returning', title: 'Recognises returning callers', body: 'Greets them by name and picks up where they left off.' },
+  { icon: 'clipboard', title: 'Qualifies the lead', body: 'Captures name, reason for calling, urgency and the details you care about.' },
+  { icon: 'message', title: 'Answers questions', body: 'From your website and uploaded documents — hours, services, pricing, policies.' },
+  { icon: 'calendar', title: 'Books the appointment', body: 'Straight into your Google, Outlook or Square calendar — with a specific team member if asked.' },
+  { icon: 'card', title: 'Takes a deposit', body: 'Sends a secure Stripe or Square payment link by text to cut no-shows (Pro & Business).' },
 ]
 
 const AFTER = [
-  { icon: '✉️', title: 'Summary to your inbox', body: 'After every call: caller name, intent, urgency and a suggested next step.' },
-  { icon: '📱', title: 'SMS & WhatsApp alerts', body: 'Optional real-time alerts to your mobile, plus a text confirmation to the caller.' },
-  { icon: '📊', title: 'Dashboard & AI insights', body: 'Full transcripts, AI call summaries, and operations insights — see what callers want and what you’re missing.' },
+  { icon: 'mail', title: 'Summary to your inbox', body: 'After every call: caller name, intent, urgency and a suggested next step.' },
+  { icon: 'mobile', title: 'SMS & WhatsApp alerts', body: 'Optional real-time alerts to your mobile, plus a text confirmation to the caller.' },
+  { icon: 'chart', title: 'Dashboard & AI insights', body: 'Full transcripts, AI call summaries, and operations insights — see what callers want and what you’re missing.' },
 ]
 
 function Card({ icon, title, body }: { icon?: string; title: string; body: string }) {
   return (
     <div style={{ background: 'var(--bg-2)', border: '1px solid var(--border-2)', borderRadius: 16, padding: '22px 22px' }}>
-      {icon && <div style={{ fontSize: 24, marginBottom: 10 }}>{icon}</div>}
+      {icon && <div style={{ marginBottom: 12 }}><FeatureIcon name={icon} /></div>}
       <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text)', marginBottom: 6 }}>{title}</div>
       <p style={{ fontSize: 14, color: 'var(--text-2)', lineHeight: 1.6, margin: 0, fontWeight: 300 }}>{body}</p>
     </div>

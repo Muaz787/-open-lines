@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
 import PageCta from '../components/PageCta'
+import FeatureIcon from '../components/FeatureIcon'
 
 export const metadata: Metadata = {
   title: 'Platform — Open Lines AI',
@@ -10,12 +11,12 @@ export const metadata: Metadata = {
 }
 
 const FEATURES = [
-  { icon: '📞', title: 'Answering & lead capture', body: 'A warm, human-sounding receptionist answers 24/7, recognises returning callers, and qualifies every lead.' },
-  { icon: '📅', title: 'Appointment booking', body: 'Books, reschedules and cancels directly in Google Calendar, Microsoft Outlook, or Square Appointments — with named-staff booking.' },
-  { icon: '💳', title: 'Deposits & payments', body: 'Collect deposits on the call via secure Stripe or Square links — including group and per-person deposits (Pro & Business).' },
-  { icon: '🧠', title: 'Knowledge base', body: 'Learns from your website and uploaded documents — PDFs, Word, Excel, even scanned files via OCR — to answer confidently.' },
-  { icon: '🔔', title: 'Notifications', body: 'Call summaries by email, plus optional SMS and WhatsApp alerts to you and confirmations to your callers.' },
-  { icon: '📊', title: 'AI insights & dashboard', body: 'Full transcripts, AI call summaries, and operations insights that show what callers want and where you’re losing them.' },
+  { icon: 'phone', title: 'Answering & lead capture', body: 'A warm, human-sounding receptionist answers 24/7, recognises returning callers, and qualifies every lead.' },
+  { icon: 'calendar', title: 'Appointment booking', body: 'Books, reschedules and cancels directly in Google Calendar, Microsoft Outlook, or Square Appointments — with named-staff booking.' },
+  { icon: 'card', title: 'Deposits & payments', body: 'Collect deposits on the call via secure Stripe or Square links — including group and per-person deposits (Pro & Business).' },
+  { icon: 'book', title: 'Knowledge base', body: 'Learns from your website and uploaded documents — PDFs, Word, Excel, even scanned files via OCR — to answer confidently.' },
+  { icon: 'bell', title: 'Notifications', body: 'Call summaries by email, plus optional SMS and WhatsApp alerts to you and confirmations to your callers.' },
+  { icon: 'chart', title: 'AI insights & dashboard', body: 'Full transcripts, AI call summaries, and operations insights that show what callers want and where you’re losing them.' },
 ]
 
 const INTEGRATIONS = [
@@ -52,7 +53,7 @@ export default function PlatformPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
             {FEATURES.map(f => (
               <div key={f.title} style={{ background: 'var(--bg-2)', border: '1px solid var(--border-2)', borderRadius: 16, padding: '22px 22px' }}>
-                <div style={{ fontSize: 24, marginBottom: 10 }}>{f.icon}</div>
+                <div style={{ marginBottom: 12 }}><FeatureIcon name={f.icon} /></div>
                 <div style={{ fontSize: 16, fontWeight: 600, marginBottom: 6 }}>{f.title}</div>
                 <p style={{ fontSize: 14, color: 'var(--text-2)', lineHeight: 1.6, margin: 0, fontWeight: 300 }}>{f.body}</p>
               </div>
