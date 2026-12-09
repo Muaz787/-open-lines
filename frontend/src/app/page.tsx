@@ -1,11 +1,12 @@
 'use client'
 
 import React, { useState, useRef, useEffect } from 'react'
-import ElevenLabsGrantBadge from './components/ElevenLabsGrantBadge'
 import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
 import { trackEvent, getUtmParams } from '@/lib/analytics'
 import CapabilityCarousel from './components/CapabilityCarousel'
+import SiteNav from './components/SiteNav'
+import SiteFooter from './components/SiteFooter'
 import AskAiSection from './components/AskAiSection'
 import IntegrationsMarquee from './components/IntegrationsMarquee'
 import { PLANS } from '@/lib/plans'
@@ -76,16 +77,6 @@ const hwaveAnim = (delay: number) => ({
   transition: { duration: 2.2, delay, repeat: Infinity, ease: 'easeInOut' as const },
 })
 
-const LogoMark = ({ size = 28 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 28 28" fill="none" style={{ color: 'var(--text)', transition: 'color 0.5s', flexShrink: 0 }}>
-    <path d="M 15.9,3.2 A 11,11 0 0,1 15.9,24.8" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-    <path d="M 12.1,24.8 A 11,11 0 0,1 12.1,3.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-    <line x1="10.5" y1="12.5" x2="10.5" y2="16.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-    <line x1="14"   y1="9.5"  x2="14"   y2="18.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-    <line x1="17.5" y1="11.5" x2="17.5" y2="17"   stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-  </svg>
-)
-
 // ── Problem section: line icons (red accent marks the problem) ──
 const PROB_ICON_PATHS: Record<string, { base: string[]; accent: string[] }> = {
   'phone-off': {
@@ -119,6 +110,17 @@ const ProbIcon = ({ kind }: { kind: string }) => {
     </svg>
   )
 }
+
+const OTHER_INDUSTRIES = [
+  { href: '/salons',        label: 'salons & spas' },
+  { href: '/barbers',       label: 'barbers' },
+  { href: '/restaurants',   label: 'restaurants' },
+  { href: '/contractors',   label: 'contractors' },
+  { href: '/home-services', label: 'home services' },
+  { href: '/courier',       label: 'courier & delivery' },
+  { href: '/insurance',     label: 'insurance' },
+  { href: '/automotive',    label: 'automotive' },
+]
 
 // ── How it works: connected timeline ──
 const PROCESS_STEPS = [
@@ -175,13 +177,8 @@ function ProcessTimeline() {
 }
 
 export default function Home() {
-  const [isDark, setIsDark]           = useState(false)
   const [activeInd, setActiveInd]     = useState('re')
   const reduceMotion   = useReducedMotion()
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = isDark ? 'dark' : 'light'
-  }, [isDark])
 
   useEffect(() => {
     trackEvent('landing_page_viewed', {
@@ -220,74 +217,10 @@ export default function Home() {
     beauty: { title: 'Booking Queue — Sample Hair Salon' },
   }
 
-  const [menuOpen, setMenuOpen] = useState(false)
-  const closeMenu = () => setMenuOpen(false)
 
   return (
     <>
-      {/* NAV */}
-      <nav className="site-nav">
-        <a href="#" className="nav-logo">
-          <LogoMark />
-          <span className="logo-name">open lines</span>
-        </a>
-        <div className="nav-mid">
-          <Link href="/how-it-works" onClick={() => trackEvent('nav_link_clicked', { link: 'How it works' })}>How it works</Link>
-          <Link href="/industries" onClick={() => trackEvent('nav_link_clicked', { link: 'Industries' })}>Industries</Link>
-          <Link href="/platform" onClick={() => trackEvent('nav_link_clicked', { link: 'Platform' })}>Platform</Link>
-          <Link href="/pricing" onClick={() => trackEvent('nav_link_clicked', { link: 'Pricing' })}>Pricing</Link>
-        </div>
-        <div className="nav-right">
-          <div className="toggle" onClick={() => setIsDark(d => !d)}>
-            <div className="toggle-knob" />
-          </div>
-          <Link href="/login" onClick={() => trackEvent('login_clicked', { location: 'nav' })}>
-            <button className="btn-nav" style={{ background: 'transparent', color: 'var(--text-2)', border: '1px solid var(--border-2)' }}>
-              Sign in
-            </button>
-          </Link>
-          <a href={DEMO_BOOKING_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('demo_cta_clicked', { location: 'nav' })}>
-            <button className="btn-nav">Book a Demo</button>
-          </a>
-          {/* Hamburger — mobile only */}
-          <button
-            className="hamburger"
-            onClick={() => setMenuOpen(o => !o)}
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          >
-            {menuOpen ? (
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <line x1="4" y1="4" x2="16" y2="16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-                <line x1="16" y1="4" x2="4" y2="16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-              </svg>
-            ) : (
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <line x1="2" y1="5"  x2="18" y2="5"  stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-                <line x1="2" y1="10" x2="18" y2="10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-                <line x1="2" y1="15" x2="18" y2="15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-              </svg>
-            )}
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            className="mobile-menu"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18, ease: 'easeOut' }}
-          >
-            <Link href="/how-it-works" className="mobile-menu-link" onClick={() => { trackEvent('nav_link_clicked', { link: 'How it works' }); closeMenu() }}>How it works</Link>
-            <Link href="/industries" className="mobile-menu-link" onClick={() => { trackEvent('nav_link_clicked', { link: 'Industries' }); closeMenu() }}>Industries</Link>
-            <Link href="/platform" className="mobile-menu-link" onClick={() => { trackEvent('nav_link_clicked', { link: 'Platform' }); closeMenu() }}>Platform</Link>
-            <Link href="/pricing" className="mobile-menu-link" onClick={() => { trackEvent('nav_link_clicked', { link: 'Pricing' }); closeMenu() }}>Pricing</Link>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <SiteNav />
 
       {/* HERO */}
       <section className="hero">
@@ -321,12 +254,12 @@ export default function Home() {
           It answers calls, captures caller details and books appointments around the clock, for salons, clinics, law firms, realtors and trades.
         </motion.p>
         <motion.div className="hero-cta" {...up(0.7)}>
-          <a href={DEMO_BOOKING_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('demo_cta_clicked', { location: 'hero' })}>
-            <button className="btn-main">Book a Demo</button>
-          </a>
           <Link href="/onboarding" onClick={() => trackEvent('get_started_clicked', { location: 'hero' })}>
-            <button className="btn-ghost">Build your own agent →</button>
+            <button className="btn-main">Start free trial</button>
           </Link>
+          <a href={DEMO_BOOKING_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('demo_cta_clicked', { location: 'hero' })}>
+            <button className="btn-ghost">Book a demo</button>
+          </a>
         </motion.div>
 
         {/* Social proof line */}
@@ -342,13 +275,12 @@ export default function Home() {
           <section className="trydemo">
             <div className="wrap trydemo-inner">
               <div className="trydemo-copy">
-                <div className="sec-label" style={{ marginBottom: 12 }}>Try it live</div>
                 <h2 style={{ fontFamily: 'var(--font-syne), sans-serif', marginBottom: 10 }}>
-                  Don&rsquo;t take our word for it.<br />Call and hear it.
+                  Call it now.<br />Hear what your callers hear.
                 </h2>
                 <p className="sec-sub" style={{ marginBottom: 0 }}>
-                  Ring our AI receptionist and have a real conversation — ask about pricing, or
-                  let it book you a demo. It&rsquo;s exactly what your callers will hear.
+                  Ring our AI receptionist and have a real conversation. Ask about pricing,
+                  or let it book you a demo.
                 </p>
               </div>
               <a
@@ -372,7 +304,6 @@ export default function Home() {
       {/* THE PROBLEM */}
       <section className="sec">
         <div className="wrap">
-          <div className="sec-label" style={{ marginBottom: 14 }}>The problem</div>
           <h2 style={{ fontFamily: 'var(--font-syne), sans-serif', marginBottom: 48 }}>
             Every missed call is a lost client.
           </h2>
@@ -392,69 +323,12 @@ export default function Home() {
 
       <div className="div-line" />
 
-      {/* LIVE DEMO */}
-      <div className="demo-wrap" id="demo">
-        <div className="sec wrap">
-          <div className="demo-grid">
-            <div>
-              <div className="sec-label">Live Experience</div>
-              <h2 style={{ fontFamily: 'var(--font-syne), sans-serif' }}>Hear it.<br />See it happen.</h2>
-              <p className="sec-sub">Skip the reading — call our live AI agent and experience it for yourself. It&rsquo;s exactly what your callers will hear.</p>
-              <div style={{ marginTop: 28, display: 'flex', flexDirection: 'column', gap: 12 }}>
-                {[
-                  'Answers calls 24/7',
-                  'Qualifies leads while they\'re on the line',
-                  'Books appointments when your calendar is connected',
-                  'Sends you a summary after each call',
-                ].map(f => (
-                  <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 13, color: 'var(--text-2)' }}>
-                    <span style={{ color: 'var(--accent-text)', fontWeight: 700, fontSize: 15 }}>✓</span>
-                    {f}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="phone-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: 10, minHeight: 340 }}>
-              <div style={{
-                width: 60, height: 60, borderRadius: '50%',
-                background: 'var(--accent)', color: '#08130c',
-                display: 'grid', placeItems: 'center', marginBottom: 4,
-              }}>
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.29 21 3 13.71 3 4.5c0-.55.45-1 1-1H7.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.23 1.01L6.6 10.8z"/>
-                </svg>
-              </div>
-              <div className="sec-label" style={{ marginBottom: 0 }}>Try it live</div>
-              <h3 style={{ fontFamily: 'var(--font-syne), sans-serif', fontSize: 22, letterSpacing: '-0.01em', margin: '2px 0' }}>
-                Talk to the AI yourself
-              </h3>
-              <p style={{ fontSize: 13, color: 'var(--text-2)', lineHeight: 1.6, maxWidth: 320, margin: 0 }}>
-                Call our live demo agent — ask anything, or have it book you a demo. It&rsquo;s exactly what your callers will hear.
-              </p>
-              <a
-                href={`tel:${DEMO_PHONE}`}
-                onClick={() => trackEvent('demo_call_clicked', { location: 'interactive_demo', ...getUtmParams() })}
-                className="btn-main"
-                style={{ marginTop: 10, fontSize: 15 }}
-              >
-                📞 Call {formatPhone(DEMO_PHONE)}
-              </a>
-              <div style={{ fontSize: 11, color: 'var(--text-3)', marginTop: 2 }}>Live demo line · 24/7</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="div-line" />
-
       {/* INDUSTRIES */}
       <section className="sec" id="industries">
         <div className="wrap">
-          <div className="sec-label">8 Industries</div>
           <h2 style={{ fontFamily: 'var(--font-syne), sans-serif' }}>Built for businesses<br />that can&rsquo;t miss a call.</h2>
           <p className="sec-sub" style={{ marginBottom: 0 }}>
-            One platform, pre-configured for your industry. Click to see it in action.
+            One platform, set up for your industry. Pick one to see an example.
           </p>
 
           <div className="tab-row">
@@ -489,21 +363,16 @@ export default function Home() {
             </AnimatePresence>
           </div>
 
-          <div className="tab-row">
-            <Link className="tab" href="/courier">Courier &amp; delivery</Link>
-            <Link className="tab" href="/home-services">Home services</Link>
-          </div>
-
-          {/* Other industries strip */}
-          <div style={{ display: 'flex', gap: 8, marginTop: 16, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 11, color: 'var(--text-3)', paddingTop: 6 }}>Also available for:</span>
-            {['Plumbers', 'Restaurants', 'Builders', 'Medical Clinics', 'Custom'].map(i => (
-              <span key={i} style={{
-                padding: '4px 12px', border: '1px solid var(--border-2)', borderRadius: 20,
-                fontSize: 11, color: 'var(--text-3)',
-              }}>{i}</span>
+          <p className="ind-more">
+            Also set up for{' '}
+            {OTHER_INDUSTRIES.map((ind, i) => (
+              <span key={ind.href}>
+                <Link href={ind.href}>{ind.label}</Link>
+                {i < OTHER_INDUSTRIES.length - 1 ? ', ' : '. '}
+              </span>
             ))}
-          </div>
+            <Link href="/industries">See all industries</Link>
+          </p>
         </div>
       </section>
 
@@ -512,7 +381,6 @@ export default function Home() {
       {/* INTEGRATIONS */}
       <section className="sec integrations" id="integrations">
         <div className="wrap">
-          <div className="sec-label">Integrations</div>
           <h2 style={{ fontFamily: 'var(--font-syne), sans-serif' }}>Works with the tools<br />you already use.</h2>
           <p className="sec-sub">Your AI plugs straight into your calendar, payments and CRM — no rip-and-replace.</p>
         </div>
@@ -523,8 +391,7 @@ export default function Home() {
 
       {/* PLATFORM */}
       <div className="dash-wrap" id="platform">
-        <div className="sec wrap">
-          <div className="sec-label">Platform</div>
+        <div className="sec"><div className="wrap">
           <h2 style={{ fontFamily: 'var(--font-syne), sans-serif' }}>See what happened<br />on each call.</h2>
           <p className="sec-sub">Your AI handles the call. The details come to you.</p>
 
@@ -570,7 +437,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </div>
+        </div></div>
       </div>
 
       <div className="div-line" />
@@ -653,7 +520,6 @@ export default function Home() {
 
           {/* Left: copy */}
           <div className="process-copy">
-            <div className="sec-label" style={{ marginBottom: 16 }}>How it works</div>
             <h2 style={{ fontFamily: 'var(--font-syne), sans-serif', marginBottom: 16 }}>
               Live in minutes.<br />Keep it current.
             </h2>
@@ -661,7 +527,7 @@ export default function Home() {
               Getting started takes under 10 minutes. Then update its knowledge whenever your services, hours or policies change.
             </p>
             <Link href="/onboarding" onClick={() => trackEvent('get_started_clicked', { location: 'how_it_works' })}>
-              <button className="btn-main" style={{ fontSize: 14 }}>Get started →</button>
+              <button className="btn-main" style={{ fontSize: 14 }}>Start free trial</button>
             </Link>
           </div>
 
@@ -686,7 +552,6 @@ export default function Home() {
       {/* BOTTOM CTA */}
       <section className="sec" style={{ textAlign: 'center' }}>
         <div className="wrap">
-          <div className="sec-label">Get Started</div>
           <h2 style={{ fontFamily: 'var(--font-syne), sans-serif', maxWidth: 560, margin: '0 auto 14px' }}>
             Your receptionist.<br />Never off the clock.
           </h2>
@@ -694,12 +559,12 @@ export default function Home() {
             Not sure which plan fits? We&rsquo;ll walk you through it live — or you can set up your agent right now in under 10 minutes.
           </p>
           <div className="cta-row" style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href={DEMO_BOOKING_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('demo_cta_clicked', { location: 'bottom_cta' })}>
-              <button className="btn-main" style={{ padding: '14px 32px', fontSize: 15 }}>Book a Demo</button>
-            </a>
             <Link href="/onboarding" onClick={() => trackEvent('get_started_clicked', { location: 'bottom_cta' })}>
-              <button className="btn-ghost" style={{ padding: '14px 32px', fontSize: 15 }}>Build your own agent →</button>
+              <button className="btn-main" style={{ padding: '14px 32px', fontSize: 15 }}>Start free trial</button>
             </Link>
+            <a href={DEMO_BOOKING_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('demo_cta_clicked', { location: 'bottom_cta' })}>
+              <button className="btn-ghost" style={{ padding: '14px 32px', fontSize: 15 }}>Book a demo</button>
+            </a>
           </div>
           <p style={{ fontSize: 11, color: 'var(--text-3)', marginTop: 18 }}>
             Setup in under 10 minutes · Free for 7 days · Card required · Cancel any time
@@ -707,35 +572,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer>
-        <div className="ft-left">
-          <a href="#" className="nav-logo">
-            <LogoMark size={20} />
-            <span className="logo-name" style={{ fontSize: 13 }}>open lines</span>
-          </a>
-          <p className="ft-tag">&ldquo;Open Lines was built to close the gap between businesses and the people who need them.&rdquo;</p>
-          <div className="ft-links">
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
-          </div>
-          <p className="ft-tag" style={{ fontStyle: 'normal' }}>© {new Date().getFullYear()} Open Lines Technologies Inc. · <a href="mailto:support@openlines.ai">support@openlines.ai</a></p>
-        </div>
-        <div className="ft-right">
-          <div className="ft-social">
-            <a href="https://x.com/openlines_ai" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.849L2.1 2.25h6.988l4.254 5.622 4.902-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-            <a href="https://www.youtube.com/@Openlines_ai" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/company/open-lines1" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            </a>
-          </div>
-          <ElevenLabsGrantBadge />
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   )
 }

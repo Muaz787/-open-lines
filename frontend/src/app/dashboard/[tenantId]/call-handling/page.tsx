@@ -312,7 +312,7 @@ function CallHandlingPage() {
       {/* ── 1 · Destinations ── */}
       <div className="db-card" style={sectionStyle}>
         <StepHeader n={1} title="Transfer destinations"
-          help="The phone numbers OpenLines can hand callers to. Domestic only, stored encrypted and shown masked." />
+          help="The phone numbers Open Lines can hand callers to. Domestic only, stored encrypted and shown masked." />
         <div style={{ marginBottom: 14 }}>
           {activeDests.length === 0 && (
             <div style={{ fontSize: 13, color: 'var(--db-muted)', padding: '12px 14px',

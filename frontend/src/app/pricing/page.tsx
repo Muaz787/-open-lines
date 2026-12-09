@@ -154,7 +154,7 @@ export default function PricingPage() {
           </p>
           <div className="pricing-cta-btns">
             <Link href="/onboarding">
-              <button className="btn-main">Start for free →</button>
+              <button className="btn-main">Start free trial</button>
             </Link>
             <BookDemoButton />
           </div>

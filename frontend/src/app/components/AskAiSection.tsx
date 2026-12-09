@@ -45,7 +45,6 @@ export default function AskAiSection() {
   return (
     <section className="sec" style={{ textAlign: 'center' }}>
       <div className="wrap">
-        <div className="sec-label">See for yourself</div>
         <h2 style={{ fontFamily: 'var(--font-syne), sans-serif', maxWidth: 620, margin: '0 auto 12px' }}>
           Don&rsquo;t take our word for it — ask an AI.
         </h2>
