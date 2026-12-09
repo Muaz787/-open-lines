@@ -58,7 +58,6 @@ export default function CapabilityCarousel() {
       <div className="wrap">
         <div className="cap-head">
           <div>
-            <div className="sec-label" style={{ marginBottom: 16 }}>Capabilities</div>
             <h2 className="cap-title" style={{ fontFamily: 'var(--font-syne), sans-serif' }}>
               What can your Open Lines<br />receptionist do on a call?
             </h2>
@@ -81,9 +80,8 @@ export default function CapabilityCarousel() {
           aria-label="What Open Lines can do"
           tabIndex={0}
         >
-          {CARDS.map((c, i) => (
+          {CARDS.map((c) => (
             <div className="cap-card" key={c.title}>
-              <div className="cap-num">{String(i + 1).padStart(2, '0')}</div>
               <div className="cap-card-title">{c.title}</div>
               <p className="cap-card-body">{c.body}</p>
             </div>

@@ -111,6 +111,17 @@ const ProbIcon = ({ kind }: { kind: string }) => {
   )
 }
 
+const OTHER_INDUSTRIES = [
+  { href: '/salons',        label: 'salons & spas' },
+  { href: '/barbers',       label: 'barbers' },
+  { href: '/restaurants',   label: 'restaurants' },
+  { href: '/contractors',   label: 'contractors' },
+  { href: '/home-services', label: 'home services' },
+  { href: '/courier',       label: 'courier & delivery' },
+  { href: '/insurance',     label: 'insurance' },
+  { href: '/automotive',    label: 'automotive' },
+]
+
 // ── How it works: connected timeline ──
 const PROCESS_STEPS = [
   {
@@ -264,13 +275,12 @@ export default function Home() {
           <section className="trydemo">
             <div className="wrap trydemo-inner">
               <div className="trydemo-copy">
-                <div className="sec-label" style={{ marginBottom: 12 }}>Try it live</div>
                 <h2 style={{ fontFamily: 'var(--font-syne), sans-serif', marginBottom: 10 }}>
-                  Don&rsquo;t take our word for it.<br />Call and hear it.
+                  Call it now.<br />Hear what your callers hear.
                 </h2>
                 <p className="sec-sub" style={{ marginBottom: 0 }}>
-                  Ring our AI receptionist and have a real conversation — ask about pricing, or
-                  let it book you a demo. It&rsquo;s exactly what your callers will hear.
+                  Ring our AI receptionist and have a real conversation. Ask about pricing,
+                  or let it book you a demo.
                 </p>
               </div>
               <a
@@ -294,7 +304,6 @@ export default function Home() {
       {/* THE PROBLEM */}
       <section className="sec">
         <div className="wrap">
-          <div className="sec-label" style={{ marginBottom: 14 }}>The problem</div>
           <h2 style={{ fontFamily: 'var(--font-syne), sans-serif', marginBottom: 48 }}>
             Every missed call is a lost client.
           </h2>
@@ -314,69 +323,12 @@ export default function Home() {
 
       <div className="div-line" />
 
-      {/* LIVE DEMO */}
-      <div className="demo-wrap" id="demo">
-        <div className="sec wrap">
-          <div className="demo-grid">
-            <div>
-              <div className="sec-label">Live Experience</div>
-              <h2 style={{ fontFamily: 'var(--font-syne), sans-serif' }}>Hear it.<br />See it happen.</h2>
-              <p className="sec-sub">Skip the reading — call our live AI agent and experience it for yourself. It&rsquo;s exactly what your callers will hear.</p>
-              <div style={{ marginTop: 28, display: 'flex', flexDirection: 'column', gap: 12 }}>
-                {[
-                  'Answers calls 24/7',
-                  'Qualifies leads while they\'re on the line',
-                  'Books appointments when your calendar is connected',
-                  'Sends you a summary after each call',
-                ].map(f => (
-                  <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 13, color: 'var(--text-2)' }}>
-                    <span style={{ color: 'var(--accent-text)', fontWeight: 700, fontSize: 15 }}>✓</span>
-                    {f}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="phone-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: 10, minHeight: 340 }}>
-              <div style={{
-                width: 60, height: 60, borderRadius: '50%',
-                background: 'var(--accent)', color: '#08130c',
-                display: 'grid', placeItems: 'center', marginBottom: 4,
-              }}>
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.29 21 3 13.71 3 4.5c0-.55.45-1 1-1H7.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.23 1.01L6.6 10.8z"/>
-                </svg>
-              </div>
-              <div className="sec-label" style={{ marginBottom: 0 }}>Try it live</div>
-              <h3 style={{ fontFamily: 'var(--font-syne), sans-serif', fontSize: 22, letterSpacing: '-0.01em', margin: '2px 0' }}>
-                Talk to the AI yourself
-              </h3>
-              <p style={{ fontSize: 13, color: 'var(--text-2)', lineHeight: 1.6, maxWidth: 320, margin: 0 }}>
-                Call our live demo agent — ask anything, or have it book you a demo. It&rsquo;s exactly what your callers will hear.
-              </p>
-              <a
-                href={`tel:${DEMO_PHONE}`}
-                onClick={() => trackEvent('demo_call_clicked', { location: 'interactive_demo', ...getUtmParams() })}
-                className="btn-main"
-                style={{ marginTop: 10, fontSize: 15 }}
-              >
-                📞 Call {formatPhone(DEMO_PHONE)}
-              </a>
-              <div style={{ fontSize: 11, color: 'var(--text-3)', marginTop: 2 }}>Live demo line · 24/7</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="div-line" />
-
       {/* INDUSTRIES */}
       <section className="sec" id="industries">
         <div className="wrap">
-          <div className="sec-label">8 Industries</div>
           <h2 style={{ fontFamily: 'var(--font-syne), sans-serif' }}>Built for businesses<br />that can&rsquo;t miss a call.</h2>
           <p className="sec-sub" style={{ marginBottom: 0 }}>
-            One platform, pre-configured for your industry. Click to see it in action.
+            One platform, set up for your industry. Pick one to see an example.
           </p>
 
           <div className="tab-row">
@@ -411,21 +363,16 @@ export default function Home() {
             </AnimatePresence>
           </div>
 
-          <div className="tab-row">
-            <Link className="tab" href="/courier">Courier &amp; delivery</Link>
-            <Link className="tab" href="/home-services">Home services</Link>
-          </div>
-
-          {/* Other industries strip */}
-          <div style={{ display: 'flex', gap: 8, marginTop: 16, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 11, color: 'var(--text-3)', paddingTop: 6 }}>Also available for:</span>
-            {['Plumbers', 'Restaurants', 'Builders', 'Medical Clinics', 'Custom'].map(i => (
-              <span key={i} style={{
-                padding: '4px 12px', border: '1px solid var(--border-2)', borderRadius: 20,
-                fontSize: 11, color: 'var(--text-3)',
-              }}>{i}</span>
+          <p className="ind-more">
+            Also set up for{' '}
+            {OTHER_INDUSTRIES.map((ind, i) => (
+              <span key={ind.href}>
+                <Link href={ind.href}>{ind.label}</Link>
+                {i < OTHER_INDUSTRIES.length - 1 ? ', ' : '. '}
+              </span>
             ))}
-          </div>
+            <Link href="/industries">See all industries</Link>
+          </p>
         </div>
       </section>
 
@@ -434,7 +381,6 @@ export default function Home() {
       {/* INTEGRATIONS */}
       <section className="sec integrations" id="integrations">
         <div className="wrap">
-          <div className="sec-label">Integrations</div>
           <h2 style={{ fontFamily: 'var(--font-syne), sans-serif' }}>Works with the tools<br />you already use.</h2>
           <p className="sec-sub">Your AI plugs straight into your calendar, payments and CRM — no rip-and-replace.</p>
         </div>
@@ -445,8 +391,7 @@ export default function Home() {
 
       {/* PLATFORM */}
       <div className="dash-wrap" id="platform">
-        <div className="sec wrap">
-          <div className="sec-label">Platform</div>
+        <div className="sec"><div className="wrap">
           <h2 style={{ fontFamily: 'var(--font-syne), sans-serif' }}>See what happened<br />on each call.</h2>
           <p className="sec-sub">Your AI handles the call. The details come to you.</p>
 
@@ -492,7 +437,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </div>
+        </div></div>
       </div>
 
       <div className="div-line" />
@@ -575,7 +520,6 @@ export default function Home() {
 
           {/* Left: copy */}
           <div className="process-copy">
-            <div className="sec-label" style={{ marginBottom: 16 }}>How it works</div>
             <h2 style={{ fontFamily: 'var(--font-syne), sans-serif', marginBottom: 16 }}>
               Live in minutes.<br />Keep it current.
             </h2>
@@ -608,7 +552,6 @@ export default function Home() {
       {/* BOTTOM CTA */}
       <section className="sec" style={{ textAlign: 'center' }}>
         <div className="wrap">
-          <div className="sec-label">Get Started</div>
           <h2 style={{ fontFamily: 'var(--font-syne), sans-serif', maxWidth: 560, margin: '0 auto 14px' }}>
             Your receptionist.<br />Never off the clock.
           </h2>
